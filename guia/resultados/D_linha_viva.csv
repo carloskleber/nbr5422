@@ -1,0 +1,57 @@
+cenario,item,descricao,Un_kV,Um_kV,IEEE516_via_NBR5422_7.5
+std,D1,"Linha viva fase-terra, T padrao OSHA",69,72.5,0.80
+std,D1,"Linha viva fase-terra, T padrao OSHA",138,145.0,1.29
+std,D1,"Linha viva fase-terra, T padrao OSHA",230,242.0,2.01
+std,D1,"Linha viva fase-terra, T padrao OSHA",345,362.0,3.41
+std,D1,"Linha viva fase-terra, T padrao OSHA",440,460.0,3.86
+std,D1,"Linha viva fase-terra, T padrao OSHA",500,550.0,5.07
+std,D1,"Linha viva fase-terra, T padrao OSHA",765,800.0,6.88
+std,D2,"Linha viva fase-fase, T padrao OSHA",69,72.5,0.97
+std,D2,"Linha viva fase-fase, T padrao OSHA",138,145.0,1.63
+std,D2,"Linha viva fase-fase, T padrao OSHA",230,242.0,3.08
+std,D2,"Linha viva fase-fase, T padrao OSHA",345,362.0,5.51
+std,D2,"Linha viva fase-fase, T padrao OSHA",440,460.0,6.35
+std,D2,"Linha viva fase-fase, T padrao OSHA",500,550.0,8.24
+std,D2,"Linha viva fase-fase, T padrao OSHA",765,800.0,11.37
+std,D3,"Linha viva fase-terra, T da Tab. 14",69,72.5,0.71
+std,D3,"Linha viva fase-terra, T da Tab. 14",138,145.0,1.11
+std,D3,"Linha viva fase-terra, T da Tab. 14",230,242.0,1.65
+std,D3,"Linha viva fase-terra, T da Tab. 14",345,362.0,2.59
+std,D3,"Linha viva fase-terra, T da Tab. 14",440,460.0,2.66
+std,D3,"Linha viva fase-terra, T da Tab. 14",500,550.0,3.16
+std,D3,"Linha viva fase-terra, T da Tab. 14",765,800.0,4.51
+std,D4,"Linha viva fase-fase, T da Tab. 14",69,72.5,0.86
+std,D4,"Linha viva fase-fase, T da Tab. 14",138,145.0,1.41
+std,D4,"Linha viva fase-fase, T da Tab. 14",230,242.0,2.40
+std,D4,"Linha viva fase-fase, T da Tab. 14",345,362.0,4.21
+std,D4,"Linha viva fase-fase, T da Tab. 14",440,460.0,4.50
+std,D4,"Linha viva fase-fase, T da Tab. 14",500,550.0,5.49
+std,D4,"Linha viva fase-fase, T da Tab. 14",765,800.0,7.99
+alt1000,D1,"Linha viva fase-terra, T padrao OSHA",69,72.5,0.81
+alt1000,D1,"Linha viva fase-terra, T padrao OSHA",138,145.0,1.31
+alt1000,D1,"Linha viva fase-terra, T padrao OSHA",230,242.0,2.04
+alt1000,D1,"Linha viva fase-terra, T padrao OSHA",345,362.0,3.47
+alt1000,D1,"Linha viva fase-terra, T padrao OSHA",440,460.0,3.93
+alt1000,D1,"Linha viva fase-terra, T padrao OSHA",500,550.0,5.16
+alt1000,D1,"Linha viva fase-terra, T padrao OSHA",765,800.0,7.01
+alt1000,D2,"Linha viva fase-fase, T padrao OSHA",69,72.5,0.98
+alt1000,D2,"Linha viva fase-fase, T padrao OSHA",138,145.0,1.66
+alt1000,D2,"Linha viva fase-fase, T padrao OSHA",230,242.0,3.13
+alt1000,D2,"Linha viva fase-fase, T padrao OSHA",345,362.0,5.62
+alt1000,D2,"Linha viva fase-fase, T padrao OSHA",440,460.0,6.47
+alt1000,D2,"Linha viva fase-fase, T padrao OSHA",500,550.0,8.40
+alt1000,D2,"Linha viva fase-fase, T padrao OSHA",765,800.0,11.60
+alt1000,D3,"Linha viva fase-terra, T da Tab. 14",69,72.5,0.72
+alt1000,D3,"Linha viva fase-terra, T da Tab. 14",138,145.0,1.13
+alt1000,D3,"Linha viva fase-terra, T da Tab. 14",230,242.0,1.67
+alt1000,D3,"Linha viva fase-terra, T da Tab. 14",345,362.0,2.63
+alt1000,D3,"Linha viva fase-terra, T da Tab. 14",440,460.0,2.70
+alt1000,D3,"Linha viva fase-terra, T da Tab. 14",500,550.0,3.21
+alt1000,D3,"Linha viva fase-terra, T da Tab. 14",765,800.0,4.59
+alt1000,D4,"Linha viva fase-fase, T da Tab. 14",69,72.5,0.87
+alt1000,D4,"Linha viva fase-fase, T da Tab. 14",138,145.0,1.43
+alt1000,D4,"Linha viva fase-fase, T da Tab. 14",230,242.0,2.44
+alt1000,D4,"Linha viva fase-fase, T da Tab. 14",345,362.0,4.29
+alt1000,D4,"Linha viva fase-fase, T da Tab. 14",440,460.0,4.58
+alt1000,D4,"Linha viva fase-fase, T da Tab. 14",500,550.0,5.59
+alt1000,D4,"Linha viva fase-fase, T da Tab. 14",765,800.0,8.15
