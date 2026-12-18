@@ -1,0 +1,113 @@
+cenario,item,descricao,Un_kV,Um_kV,NBR5422_1985_conv,NBR5422_1985_alt,NBR5422_2024_Em1,EN50341-1_AnexoE,EN50341-1_Tab5.6,CIGRE_TB348_TB72
+std,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",69,72.5,,,0.15,0.15,,0.19
+std,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",138,145.0,,,0.27,0.27,,0.38
+std,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",230,242.0,,,0.43,0.43,,0.63
+std,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",345,362.0,,,0.62,0.62,,0.94
+std,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",440,460.0,,,0.78,0.78,,1.35
+std,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",500,550.0,,,0.93,0.93,,1.81
+std,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",765,800.0,,,1.38,1.38,,3.39
+std,A2,"Fase-fase, frequencia industrial",69,72.5,,,0.22,0.22,,0.25
+std,A2,"Fase-fase, frequencia industrial",138,145.0,,,0.41,0.40,,0.49
+std,A2,"Fase-fase, frequencia industrial",230,242.0,,,0.65,0.64,,0.82
+std,A2,"Fase-fase, frequencia industrial",345,362.0,,,0.97,0.96,,1.23
+std,A2,"Fase-fase, frequencia industrial",440,460.0,,,1.25,1.23,,2.12
+std,A2,"Fase-fase, frequencia industrial",500,550.0,,,1.52,1.49,,2.86
+std,A2,"Fase-fase, frequencia industrial",765,800.0,,,2.38,2.33,,5.34
+std,A3,"Fase-terra, frente lenta (kg 1,25 janela)",69,72.5,,,0.39,0.33,0.70,0.34
+std,A3,"Fase-terra, frente lenta (kg 1,25 janela)",138,145.0,,,0.84,0.72,1.20,0.74
+std,A3,"Fase-terra, frente lenta (kg 1,25 janela)",230,242.0,,1.17,1.57,1.32,1.68,1.38
+std,A3,"Fase-terra, frente lenta (kg 1,25 janela)",345,362.0,,2.30,2.74,2.26,2.46,2.36
+std,A3,"Fase-terra, frente lenta (kg 1,25 janela)",440,460.0,,2.38,2.82,2.33,3.07,2.43
+std,A3,"Fase-terra, frente lenta (kg 1,25 janela)",500,550.0,,2.94,3.42,2.79,3.65,2.93
+std,A3,"Fase-terra, frente lenta (kg 1,25 janela)",765,800.0,,4.42,5.08,4.06,5.10,4.28
+std,A4,"Fase-fase, frente lenta",69,72.5,,,0.45,0.37,0.80,0.38
+std,A4,"Fase-fase, frente lenta",138,145.0,,,0.99,0.80,1.40,0.82
+std,A4,"Fase-fase, frente lenta",230,242.0,,,1.89,1.48,1.98,1.54
+std,A4,"Fase-fase, frente lenta",345,362.0,,,3.38,2.57,2.81,2.69
+std,A4,"Fase-fase, frente lenta",440,460.0,,,3.49,2.64,3.50,2.77
+std,A4,"Fase-fase, frente lenta",500,550.0,,,4.29,3.19,4.17,3.35
+std,A4,"Fase-fase, frente lenta",765,800.0,,,6.30,4.71,5.83,4.97
+std,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",69,72.5,,,0.92,0.92,,1.04
+std,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",138,145.0,,,1.51,1.51,,1.70
+std,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",230,242.0,,,1.97,1.97,,2.22
+std,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",345,362.0,,,2.96,2.96,,3.34
+std,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",440,460.0,,,3.45,3.45,,3.89
+std,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",500,550.0,,,3.71,3.71,,4.19
+std,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",765,800.0,,,5.44,5.44,,6.13
+std,A6,"Fase-fase, frente rapida",69,72.5,,,1.04,1.02,,1.15
+std,A6,"Fase-fase, frente rapida",138,145.0,,,1.70,1.67,,1.88
+std,A6,"Fase-fase, frente rapida",230,242.0,,,2.22,2.18,,2.46
+std,A6,"Fase-fase, frente rapida",345,362.0,,,3.33,3.27,,3.69
+std,A6,"Fase-fase, frente rapida",440,460.0,,,3.88,3.81,,4.30
+std,A6,"Fase-fase, frente rapida",500,550.0,,,4.18,4.11,,4.63
+std,A6,"Fase-fase, frente rapida",765,800.0,,,6.12,6.01,,6.78
+std,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",69,72.5,0.39,,,,,
+std,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",138,145.0,0.76,,,,,
+std,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",230,242.0,1.24,1.17,,,,
+std,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",345,362.0,1.84,2.30,,,,
+std,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",440,460.0,2.33,2.38,,,,
+std,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",500,550.0,2.78,2.94,,,,
+std,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",765,800.0,4.03,4.42,,,,
+std,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",69,72.5,0.94,,,,,
+std,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",138,145.0,1.67,,,,,
+std,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",230,242.0,2.64,,,,,
+std,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",345,362.0,3.84,,,,,
+std,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",440,460.0,4.82,,,,,
+std,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",500,550.0,5.72,,,,,
+std,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",765,800.0,8.22,,,,,
+alt1000,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",69,72.5,,,0.16,0.16,,0.21
+alt1000,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",138,145.0,,,0.29,0.28,,0.43
+alt1000,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",230,242.0,,,0.47,0.45,,0.71
+alt1000,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",345,362.0,,,0.68,0.65,,1.06
+alt1000,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",440,460.0,,,0.86,0.82,,1.65
+alt1000,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",500,550.0,,,1.03,0.97,,2.23
+alt1000,A1,"Fase-terra, frequencia industrial (kg 1,25 janela)",765,800.0,,,1.54,1.44,,4.16
+alt1000,A2,"Fase-fase, frequencia industrial",69,72.5,,,0.24,0.23,,0.28
+alt1000,A2,"Fase-fase, frequencia industrial",138,145.0,,,0.45,0.42,,0.56
+alt1000,A2,"Fase-fase, frequencia industrial",230,242.0,,,0.72,0.68,,0.93
+alt1000,A2,"Fase-fase, frequencia industrial",345,362.0,,,1.07,1.00,,1.40
+alt1000,A2,"Fase-fase, frequencia industrial",440,460.0,,,1.39,1.28,,2.60
+alt1000,A2,"Fase-fase, frequencia industrial",500,550.0,,,1.70,1.54,,3.50
+alt1000,A2,"Fase-fase, frequencia industrial",765,800.0,,,2.71,2.40,,6.55
+alt1000,A3,"Fase-terra, frente lenta (kg 1,25 janela)",69,72.5,,,0.42,0.36,0.70,0.39
+alt1000,A3,"Fase-terra, frente lenta (kg 1,25 janela)",138,145.0,,,0.90,0.77,1.20,0.86
+alt1000,A3,"Fase-terra, frente lenta (kg 1,25 janela)",230,242.0,,1.24,1.67,1.39,1.68,1.61
+alt1000,A3,"Fase-terra, frente lenta (kg 1,25 janela)",345,362.0,,2.43,2.87,2.36,2.46,2.82
+alt1000,A3,"Fase-terra, frente lenta (kg 1,25 janela)",440,460.0,,2.51,2.96,2.43,3.07,2.90
+alt1000,A3,"Fase-terra, frente lenta (kg 1,25 janela)",500,550.0,,3.11,3.57,2.92,3.65,3.53
+alt1000,A3,"Fase-terra, frente lenta (kg 1,25 janela)",765,800.0,,4.66,5.25,4.21,5.10,5.26
+alt1000,A4,"Fase-fase, frente lenta",69,72.5,,,0.49,0.39,0.80,0.43
+alt1000,A4,"Fase-fase, frente lenta",138,145.0,,,1.06,0.84,1.40,0.95
+alt1000,A4,"Fase-fase, frente lenta",230,242.0,,,2.00,1.54,1.98,1.81
+alt1000,A4,"Fase-fase, frente lenta",345,362.0,,,3.53,2.65,2.81,3.22
+alt1000,A4,"Fase-fase, frente lenta",440,460.0,,,3.64,2.73,3.50,3.33
+alt1000,A4,"Fase-fase, frente lenta",500,550.0,,,4.45,3.31,4.17,4.07
+alt1000,A4,"Fase-fase, frente lenta",765,800.0,,,6.46,4.89,5.83,6.17
+alt1000,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",69,72.5,,,1.02,0.96,,1.18
+alt1000,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",138,145.0,,,1.67,1.56,,1.93
+alt1000,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",230,242.0,,,2.17,2.03,,2.51
+alt1000,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",345,362.0,,,3.26,3.02,,3.77
+alt1000,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",440,460.0,,,3.80,3.52,,4.39
+alt1000,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",500,550.0,,,4.09,3.80,,4.74
+alt1000,A5,"Fase-terra, frente rapida (Ufr da Tab. 15)",765,800.0,,,5.99,5.56,,6.93
+alt1000,A6,"Fase-fase, frente rapida",69,72.5,,,1.14,1.06,,1.30
+alt1000,A6,"Fase-fase, frente rapida",138,145.0,,,1.88,1.72,,2.13
+alt1000,A6,"Fase-fase, frente rapida",230,242.0,,,2.45,2.23,,2.78
+alt1000,A6,"Fase-fase, frente rapida",345,362.0,,,3.67,3.35,,4.17
+alt1000,A6,"Fase-fase, frente rapida",440,460.0,,,4.28,3.90,,4.86
+alt1000,A6,"Fase-fase, frente rapida",500,550.0,,,4.61,4.20,,5.23
+alt1000,A6,"Fase-fase, frente rapida",765,800.0,,,6.75,6.15,,7.66
+alt1000,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",69,72.5,0.39,,,,,
+alt1000,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",138,145.0,0.76,,,,,
+alt1000,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",230,242.0,1.24,1.24,,,,
+alt1000,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",345,362.0,1.84,2.43,,,,
+alt1000,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",440,460.0,2.33,2.51,,,,
+alt1000,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",500,550.0,2.78,3.11,,,,
+alt1000,A7,"Fase-terra, criterio unico da NBR 1985 (Tab. 4 / 10.2.2.4)",765,800.0,4.03,4.66,,,,
+alt1000,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",69,72.5,0.94,,,,,
+alt1000,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",138,145.0,1.67,,,,,
+alt1000,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",230,242.0,2.64,,,,,
+alt1000,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",345,362.0,3.84,,,,,
+alt1000,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",440,460.0,4.82,,,,,
+alt1000,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",500,550.0,5.72,,,,,
+alt1000,A8,"Fase-fase circuitos diferentes, NBR 1985 Tab. 4 termo a)",765,800.0,8.22,,,,,

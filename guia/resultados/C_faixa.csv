@@ -1,0 +1,15 @@
+cenario,item,descricao,Un_kV,Um_kV,NBR5422_1985_conv,NBR5422_2024_Em1
+std,C1,Faixa de passagem: termo D de L = 2(b + d + D),69,72.5,0.50,0.43
+std,C1,Faixa de passagem: termo D de L = 2(b + d + D),138,145.0,0.97,0.94
+std,C1,Faixa de passagem: termo D de L = 2(b + d + D),230,242.0,1.61,1.77
+std,C1,Faixa de passagem: termo D de L = 2(b + d + D),345,362.0,2.41,3.15
+std,C1,Faixa de passagem: termo D de L = 2(b + d + D),440,460.0,3.07,3.24
+std,C1,Faixa de passagem: termo D de L = 2(b + d + D),500,550.0,3.67,3.96
+std,C1,Faixa de passagem: termo D de L = 2(b + d + D),765,800.0,5.33,5.99
+alt1000,C1,Faixa de passagem: termo D de L = 2(b + d + D),69,72.5,0.50,0.46
+alt1000,C1,Faixa de passagem: termo D de L = 2(b + d + D),138,145.0,0.97,1.01
+alt1000,C1,Faixa de passagem: termo D de L = 2(b + d + D),230,242.0,1.61,1.88
+alt1000,C1,Faixa de passagem: termo D de L = 2(b + d + D),345,362.0,2.41,3.29
+alt1000,C1,Faixa de passagem: termo D de L = 2(b + d + D),440,460.0,3.07,3.39
+alt1000,C1,Faixa de passagem: termo D de L = 2(b + d + D),500,550.0,3.67,4.12
+alt1000,C1,Faixa de passagem: termo D de L = 2(b + d + D),765,800.0,5.33,6.17
