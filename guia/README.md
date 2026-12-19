@@ -8,6 +8,7 @@ Rotinas de cálculo usadas nas tabelas e figuras do *NBR 5422:2024 – Guia de A
 | `cabos.py` | Tabela informativa de cabos CAA, CA e CAL (dados de catálogo com fontes no cabeçalho). | `cabos.csv` |
 | `flechas.py` | Flecha por cabo, vão (200 a 600 m) e temperatura (15 a 90 °C), com referência H/p = 1125 m (Tab. 16) ou EDS 18 %. | `flechas.csv` |
 | `faixa.py` | Largura da faixa pelo balanço (17.2.2) por tensão e configuração (horizontal, triangular, vertical). | `faixa.csv` |
+| `travessias.py` | Travessias (Seções 7 e 20): distância vertical por obstáculo em NB-182:1972, NBR 5422:1985, NBR 5422:2024 + Em1 (quatro condições), EN 50341-1 e NESC; cruzamento entre linhas com e sem para-raios na inferior (7.2.5.2); abaixamento por rompimento do condutor no vão adjacente (20.2.3), com o condutor do exemplo de 230 kV. Usa `distancias.py`. | `travessias_vertical.csv`, `travessias_linhas.csv`, `travessias_rompimento.csv`, `travessias_perfil.csv` |
 | `aterramento.py` | Resistência de contrapesos radiais (fórmula de Sunde e método do potencial médio) e elevação de potencial com e sem para-raios (escada infinita). Exemplo didático do cap. 15. | saída no terminal |
 | `projeto230/lt230.py` | Projeto exemplo de LT 230 kV pela NBR 5422:2024 (premissas em `premissas.py`, memorial em `MEMORIAL.md`). Usado nos cap. 6, 11, 12, 15 e 18. | `projeto230/resultados.md`, `resultados.json` |
 
@@ -16,6 +17,7 @@ Para regenerar tudo:
 ```sh
 cd guia
 python3 distancias.py && python3 cabos.py && python3 flechas.py && python3 faixa.py
+python3 travessias.py
 python3 aterramento.py
 (cd projeto230 && python3 lt230.py)
 ```
