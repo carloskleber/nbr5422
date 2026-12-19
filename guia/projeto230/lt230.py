@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import nbr5422_clearances as nc  # noqa: E402
 from premissas import (CANDIDATOS, SISTEMA, LOCAL, CLIMA, T_ESTRUTURAL, CONDUTOR, OPGW,  # noqa: E402
-                       EHS, G, ISOLADOR, USCD_classe, FERRAGENS_L, FERRAGENS_M,
+                       EHS, PARA_RAIOS, G, ISOLADOR, USCD_classe, FERRAGENS_L, FERRAGENS_M,
                        VAO, TORRE, TRONCOS)
 
 R = {}          # resultados
@@ -374,7 +374,7 @@ def para_raios(cab_cond):
     L = VAO["regulador"]
     f_cond = cab_cond.f(CLIMA["t_med"], final=True)
     out = {}
-    for pr in (OPGW, EHS):
+    for pr in PARA_RAIOS:
         w = peso(pr)
         lo, hi = 1000.0, 0.6 * pr["RTS"]
         for _ in range(60):                               # bissecção em H_eds inicial
@@ -664,10 +664,11 @@ def campos(h_meio, h_pr_meio, S, Ladot):
     eps0 = 8.854e-12
     c = CONDUTOR
     fr = fases_rel(S, R["isolamento"]["dz"])
-    xs = [p[0] for p in fr] + [-TORRE["xpr"], TORRE["xpr"]]
-    ys = [h_meio + p[1] for p in fr] + [h_pr_meio] * 2
-    rs = [c["d"] / 2] * 3 + [OPGW["d"] / 2, EHS["d"] / 2]
-    n = 5
+    npr = len(PARA_RAIOS)
+    xs = [p[0] for p in fr] + list(TORRE["pr_x"])
+    ys = [h_meio + p[1] for p in fr] + [h_pr_meio] * npr
+    rs = [c["d"] / 2] * 3 + [pr["d"] / 2 for pr in PARA_RAIOS]
+    n = 3 + npr
     P = np.zeros((n, n))
     for i in range(n):
         for j in range(n):
@@ -679,7 +680,7 @@ def campos(h_meio, h_pr_meio, S, Ladot):
     P /= 2 * math.pi * eps0
     Vf = SISTEMA["Umax"] * 1e3 / SQ3
     a = np.exp(1j * 2 * np.pi / 3)
-    V = np.array([Vf, Vf * a ** 2, Vf * a, 0, 0], dtype=complex)
+    V = np.array([Vf, Vf * a ** 2, Vf * a] + [0] * npr, dtype=complex)
     # fases transpostas não importam no perfil a 1,5 m para circuito simples
     # (ordem ABC): reduz-se o sistema eliminando os PR (potencial nulo)
     q = np.linalg.solve(P, V)
@@ -752,11 +753,12 @@ def corona_ri_ra(h_med, S, Ladot, atm):
 def campos_grad_altura(h, S):
     eps0 = 8.854e-12
     fr = fases_rel(S, R["isolamento"]["dz"])
-    xs = [p[0] for p in fr] + [-TORRE["xpr"], TORRE["xpr"]]
+    npr = len(PARA_RAIOS)
+    xs = [p[0] for p in fr] + list(TORRE["pr_x"])
     hpr = h + R["isolamento"]["dz"] + R["isolamento"]["Li"] + TORRE["h_pr_acima"] - 2.0   # PR com flecha menor
-    ys = [h + p[1] for p in fr] + [hpr] * 2
-    rs = [CONDUTOR["d"] / 2] * 3 + [OPGW["d"] / 2, EHS["d"] / 2]
-    n = 5
+    ys = [h + p[1] for p in fr] + [hpr] * npr
+    rs = [CONDUTOR["d"] / 2] * 3 + [pr["d"] / 2 for pr in PARA_RAIOS]
+    n = 3 + npr
     P = np.zeros((n, n))
     for i in range(n):
         for j in range(n):
@@ -766,7 +768,7 @@ def campos_grad_altura(h, S):
     P /= 2 * math.pi * eps0
     Vf = SISTEMA["Umax"] * 1e3 / SQ3
     a = np.exp(1j * 2 * np.pi / 3)
-    q = np.linalg.solve(P, np.array([Vf, Vf * a ** 2, Vf * a, 0, 0], dtype=complex))
+    q = np.linalg.solve(P, np.array([Vf, Vf * a ** 2, Vf * a] + [0] * npr, dtype=complex))
     return [abs(q[k]) / (2 * math.pi * eps0 * rs[k]) / 1e5 for k in range(3)]
 
 
@@ -779,33 +781,37 @@ def p_exc(I):
 
 
 def descargas(h_fix, f_cond, f_pr, S, Li):
-    """h_fix: fixação da fase mais baixa. Blindagem: a fase mais exposta é a de cima
-    (A); backflashover: a de menor acoplamento com os para-raios (a de baixo, C)."""
+    """h_fix: fixação da fase mais baixa. Blindagem: modelo eletrogeométrico 2D com
+    todas as fases e para-raios (cada fase só recebe as descargas cujo ponto de
+    orientação está mais perto dela); backflashover: fase de menor acoplamento."""
     Ng = LOCAL["Ng"]
     hpr_t = h_pr_torre(h_fix)
     ypr = hpr_t - 2.0 / 3.0 * f_pr                  # alturas médias
+    pxs = list(TORRE["pr_x"])
     fr = fases_rel(S, R["isolamento"]["dz"])
     ys_f = [h_fix - 2.0 / 3.0 * f_cond + p[1] for p in fr]
     xs_f = [p[0] for p in fr]
-    yc = ys_f[0]                                    # fase A (mais alta, mais exposta)
-    xpr, xc = TORRE["xpr"], abs(xs_f[0])
     # --- blindagem: modelo eletrogeométrico 2D (IEEE 1243)
     U50 = SISTEMA["Ufr"] / (1 - 1.3 * 0.03)
-    Zc = 60 * math.log(2 * yc / (CONDUTOR["d"] / 2)) * 0.9  # c/ corona aprox.
+    yA = max(ys_f)
+    Zc = 60 * math.log(2 * yA / (CONDUTOR["d"] / 2)) * 0.9  # c/ corona aprox.
     Ic = 2 * U50 / Zc
 
-    def Dc(I):
+    def Dc(I, k):
+        xc, yc = xs_f[k], ys_f[k]
         rc = 10 * I ** 0.65
         beta = 0.36 + 0.168 * math.log(43 - yc) if yc < 40 else 0.22
         rg = beta * rc
         exp = 0.0
-        N = 2000
+        N = 4000
         prev = None
-        for k in range(N + 1):
-            th = math.pi * k / N                     # 0 .. pi (semicírculo superior)
+        for m in range(N + 1):
+            th = 2 * math.pi * m / N                 # círculo completo
             px, py = xc + rc * math.cos(th), yc + rc * math.sin(th)
-            livre = (py > rg and math.hypot(px - xpr, py - ypr) > rc
-                     and math.hypot(px + xpr, py - ypr) > rc)
+            livre = (py > rg
+                     and all(math.hypot(px - xp, py - ypr) > rc for xp in pxs)
+                     and all(math.hypot(px - xs_f[j], py - ys_f[j]) > rc
+                             for j in range(3) if j != k))
             if prev is not None and livre and prev[1]:
                 exp += abs(px - prev[0])
             prev = (px, livre)
@@ -813,21 +819,26 @@ def descargas(h_fix, f_cond, f_pr, S, Li):
     Is = np.linspace(Ic, 200.0, 400)
     dI = Is[1] - Is[0]
     dens = -(np.array([p_exc(i + 0.01) for i in Is]) - np.array([p_exc(i) for i in Is])) / 0.01
-    dcs = np.array([Dc(i) for i in Is])
-    sffor = 0.1 * Ng * float(np.sum(dcs * dens) * dI)   # fase A (B fica abaixo e mais blindada), /100 km/ano
-    Imax = float(Is[np.argmax(dcs <= 1e-6)]) if np.any(dcs <= 1e-6) else None
-    # --- backflashover: método simplificado CIGRE/Hileman
-    r_pr = 0.5 * (OPGW["d"] + EHS["d"]) / 2
-    b = 2 * xpr
-    Z11 = 60 * math.log(2 * ypr / r_pr)
-    Z12 = 60 * math.log(math.hypot(b, 2 * ypr) / b)
-    Zg = (Z11 + Z12) / 2.0
+    sffor_f, Imax_f = [], []
+    for k in range(3):
+        dcs = np.array([Dc(i, k) for i in Is])
+        sffor_f.append(0.1 * Ng * float(np.sum(dcs * dens) * dI))   # /100 km/ano
+        Imax_f.append(float(Is[np.argmax(dcs <= 1e-6)]) if np.any(dcs <= 1e-6) else None)
+    sffor = sum(sffor_f)
+    Imax = max([v for v in Imax_f if v is not None], default=None)
+    # --- backflashover: método simplificado CIGRE/Hileman, n para-raios
+    npr = len(pxs)
+    rpr = [pr["d"] / 2 for pr in PARA_RAIOS]
+    Zpp = np.array([[60 * math.log(2 * ypr / rpr[i]) if i == j else
+                     60 * math.log(math.hypot(pxs[i] - pxs[j], 2 * ypr) / abs(pxs[i] - pxs[j]))
+                     for j in range(npr)] for i in range(npr)])
+    Zg = float(Zpp.sum()) / npr ** 2              # impedância equivalente dos PR em paralelo
+    b = max(pxs) - min(pxs)
     Cs = []
     for x, y in zip(xs_f, ys_f):
-        Z1c = 60 * math.log(math.hypot(x - xpr, ypr + y) / math.hypot(x - xpr, ypr - y))
-        Z2c = 60 * math.log(math.hypot(x + xpr, ypr + y) / math.hypot(x + xpr, ypr - y))
-        Cs.append((Z1c + Z2c) / (Z11 + Z12))
-    C = min(Cs)                                     # fase de menor acoplamento (C, a mais baixa)
+        Zjc = [60 * math.log(math.hypot(x - xp, ypr + y) / math.hypot(x - xp, ypr - y)) for xp in pxs]
+        Cs.append((sum(Zjc) / npr) / Zg)
+    C = min(Cs)                                     # fase de menor acoplamento
     Ts = VAO["regulador"] / (0.9 * 300.0)           # µs
     vpf = 0.7 * SISTEMA["Umax"] * SQ2 / SQ3         # valor médio aproximado (kV)
     NL = Ng * (28 * hpr_t ** 0.6 + b) / 10.0        # descargas/100 km/ano (Eriksson)
@@ -857,9 +868,12 @@ def descargas(h_fix, f_cond, f_pr, S, Li):
     R["descargas"] = dict(Ng=Ng, NL=NL, U50=U50, Zc=Zc, Ic_blindagem=Ic, Imax_blindagem=Imax,
                           SFFOR=sffor, Zg=Zg, C=C, backflash=res,
                           total_R0=res[TORRE["R0"]]["BFR"] + sffor,
-                          ang_blindagem=math.degrees(math.atan((xc - xpr) / (ypr - yc))),
-                          ang_blindagem_torre=math.degrees(math.atan(
-                              (xc - xpr) / (TORRE["h_pr_acima"] + Li))),
+                          SFFOR_fases=sffor_f, Imax_fases=Imax_f,
+                          ang_blindagem_fases=[math.degrees(math.atan2(abs(x - min(pxs, key=lambda p: abs(p - x))), ypr - y))
+                                               for x, y in zip(xs_f, ys_f)],
+                          ang_blindagem=math.degrees(math.atan2(abs(xs_f[0] - min(pxs, key=lambda p: abs(p - xs_f[0]))), ypr - ys_f[0])),
+                          ang_blindagem_torre=math.degrees(math.atan2(
+                              abs(xs_f[0] - min(pxs, key=lambda p: abs(p - xs_f[0]))), TORRE["h_pr_acima"] + Li)),
                           C_fases=Cs)
 
 
@@ -924,7 +938,7 @@ def cargas(cab, prs, h_fix, Li):
     # para-raios (por cabo): 12.3.6.4 -> 140 % da maior duração
     pr_out = {}
     for nome, d in prs.items():
-        pr = OPGW if nome == OPGW["nome"] else EHS
+        pr = [c for c in PARA_RAIOS if c["nome"] == nome][0]
         hp = h_pr_torre(h_fix)
         Acx = q0(V10) * Cx_cabo(pr["d"]) * GC(hp - 2.0) * GL(Lm) * pr["d"] * Lm
         Tmd_pr = d["H_maior_duracao"]
@@ -981,7 +995,8 @@ def main():
     R["geometria"] = dict(configuracao="delta", S=S, dz=dz, Li=Li, h_misula=h_mis, h_fix=h_fix,
                           fases={n: (x, h_fix + y) for n, (x, y) in zip("ABC", fases_rel(S, dz))},
                           bracos={"A": h_mis + dz, "B": h_mis + dz / 2, "C": h_mis},
-                          h_pr=h_pr_torre(h_fix), xpr=TORRE["xpr"],
+                          h_pr=h_pr_torre(h_fix), pr_x=list(TORRE["pr_x"]),
+                          pr_nomes=[c["nome"] for c in PARA_RAIOS],
                           largura_tronco=TORRE["largura_tronco"], h_braco=TORRE["h_braco"])
     with open(os.path.join(HERE, "resultados.json"), "w") as fp:
         json.dump(R, fp, indent=1, ensure_ascii=False, default=float)

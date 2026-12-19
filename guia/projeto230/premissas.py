@@ -78,7 +78,8 @@ CANDIDATOS = [
     dict(nome="CAA 1113 kcmil Bluejay 45/7", d=31.98e-3, A=603.0e-6, m=1.868, RTS=134.3e3, R20=0.0512e-3),
 ]
 
-# Para-raios: um OPGW e um aço EHS 3/8" (dois cabos, x = +/- xpr)
+# Para-raios: um único OPGW no topo da torre (x = TORRE["pr_x"]). O EHS fica
+# definido para estudos de alternativa com dois cabos.
 OPGW = dict(nome="OPGW 14,0 mm (24 FO)", d=14.0e-3, m=0.55, RTS=80.0e3,
             E=120e9, alpha=14.0e-6, A=88e-6, dT_fluencia=10.0)
 EHS = dict(nome='Aço EHS 3/8"', d=9.52e-3, m=0.406, RTS=68.5e3,
@@ -112,9 +113,12 @@ TORRE = dict(
     h_braco=1.00,            # m, altura do braço (banzo inferior ao superior)
     folga_ferragem=0.15,     # m, raio das ferragens/anel em relação ao eixo do condutor
     h_pr_acima=5.0,          # m, altura dos para-raios acima do braço superior
-    xpr=2.6,                 # m, afastamento horizontal dos para-raios do eixo
+    pr_x=(0.0,),             # m, posição horizontal de cada para-raios (um só, sobre o eixo)
     R0=20.0,                 # ohm, resistência de aterramento de baixa frequência (alvo)
     sobrecarga_montagem=2.0e3,   # N (12.3.5 d)
 )
 # Troncos para vento na torre (8.8.2): (z_base, z_topo, ST [m2] por face, X índice de área exposta)
 TRONCOS = [(0, 10, 5.0, 0.14), (10, 20, 3.8, 0.17), (20, 28, 2.9, 0.21), (28, 36, 3.2, 0.25)]
+
+# cabos para-raios instalados, na ordem de TORRE["pr_x"]
+PARA_RAIOS = [OPGW]

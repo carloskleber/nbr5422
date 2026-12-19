@@ -91,7 +91,6 @@ H/p adotado = 1500 m (limite Tabela 16 = 1125 m); H_EDS = 27.48 kN; w = 18.32 N/
 ## Para-raios
 
 - OPGW 14,0 mm (24 FO): H_EDS = 8.58 kN (10.7 % RTS); flecha final 21 °C = 16.57 m; vento 10 min 37.5 % RTS; t mín 11.0 % RTS
-- Aço EHS 3/8": H_EDS = 6.24 kN (9.1 % RTS); flecha final 21 °C = 16.57 m; vento 10 min 30.8 % RTS; t mín 9.3 % RTS
 - flecha final do condutor a 21 °C = 18.41 m
 
 ## Distâncias verticais de segurança (m)
@@ -140,26 +139,26 @@ V30(50) = 44.78 m/s; βmax = 44.58°; t = 34.0 °C; flecha = 18.93 m; b = 3.80; 
 
 ## Campos a 1,5 m (altura mínima no meio do vão)
 
-h = 6.76 m; E máx = 4.40 kV/m; B máx = 26.62 µT; na borda (x = 26.0 m): E = 0.313 kV/m, B = 2.72 µT; limites {'E_ocup': 8.33, 'E_pub': 4.17, 'B_ocup': 1000.0, 'B_pub': 200.0}
+h = 6.76 m; E máx = 4.38 kV/m; B máx = 26.62 µT; na borda (x = 26.0 m): E = 0.327 kV/m, B = 2.72 µT; limites {'E_ocup': 8.33, 'E_pub': 4.17, 'B_ocup': 1000.0, 'B_pub': 200.0}
 
-Corona: gradientes = [14.55, 13.97, 14.48] kV/cm; Ev (Peek) = 20.03 kV/cm; razão = 0.73; RI borda = 34.2 dBµV/m; SNR = 31.8 dB; RA borda (chuva) = 38.7 dBA
+Corona: gradientes = [14.42, 13.96, 14.52] kV/cm; Ev (Peek) = 20.03 kV/cm; razão = 0.73; RI borda = 34.2 dBµV/m; SNR = 31.8 dB; RA borda (chuva) = 38.6 dBA
 
 ## Descargas atmosféricas
 
-Ng = 6.0; NL = 160.9 /100 km/ano; U50 = 1113 kV; Zc = 427 Ω; Ic blindagem = 5.22 kA; Imax = 7.171813891279721; SFFOR = 0.003; Zg = 352 Ω; C = 0.180; ângulo de blindagem = 7.5°
+Ng = 6.0; NL = 157.8 /100 km/ano; U50 = 1113 kV; Zc = 427 Ω; Ic blindagem = 5.22 kA; Imax = 13.029885368000336; SFFOR = 0.124; Zg = 545 Ω; C = 0.117; ângulo de blindagem = 22.5°
 
 | R0 (Ω) | Ic (kA) | BFR (/100 km/ano) |
 |---|---|---|
-| 8 | 170 | 1.14 |
-| 10 | 141 | 1.83 |
-| 12 | 123 | 2.63 |
-| 15 | 104 | 3.99 |
-| 20 | 85 | 6.45 |
-| 30 | 68 | 11.11 |
+| 8 | 152 | 1.48 |
+| 10 | 126 | 2.42 |
+| 12 | 108 | 3.55 |
+| 15 | 90 | 5.51 |
+| 20 | 73 | 9.20 |
+| 30 | 56 | 16.60 |
 
-Total com R0 = 20.0 Ω: 6.45 desligamentos/100 km/ano
+Total com R0 = 20.0 Ω: 9.32 desligamentos/100 km/ano
 
-R0 máximo para 2 desl./100 km/ano: 10.414692085991963; comprimento de cada um de 4 ramais de contrapeso (ρ = 1000.0 Ω·m): {10.0: 77, 15.0: 47, 20.0: 34} m
+R0 máximo para 2 desl./100 km/ano: 8.837055913861768; comprimento de cada um de 4 ramais de contrapeso (ρ = 1000.0 Ω·m): {10.0: 77, 15.0: 47, 20.0: 34} m
 
 ## Alternativas H/p x vão
 
@@ -203,7 +202,6 @@ W_ins = 775 N; Si = 0.596 m²; Ai10 = 1080 N; Ai3 = 2382 N; T10 = 59.71 kN; T3 =
 Para-raios (por cabo, kN):
 
 - OPGW 14,0 mm (24 FO): V = 4.19; T (vento 10 min) = 11.86; L contenção = 11.56; V contenção = 2.93
-- Aço EHS 3/8": V = 3.09; T (vento 10 min) = 8.09; L contenção = 8.53; V contenção = 2.16
 
 Vento na torre (θ = 0):
 
