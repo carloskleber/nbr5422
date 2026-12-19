@@ -1,0 +1,215 @@
+{
+ "premissas": {
+  "X_FIM": 6000.0,
+  "EXTENSOES": [
+   -6.0,
+   -3.0,
+   0.0,
+   3.0,
+   6.0,
+   9.0
+  ],
+  "CUSTO_EXT": 0.035,
+  "H_ARVORE": 18.0,
+  "VAO_MIN": 200.0,
+  "VAO_MAX": 560.0,
+  "LV_MAX": 450.0,
+  "LP_MIN": 200.0,
+  "LP_MAX": 675.0,
+  "LP_LV_MIN": 0.7,
+  "obstaculos": [
+   [
+    "Córrego",
+    2945.0,
+    2955.0,
+    "Águas não navegáveis",
+    0.0
+   ],
+   [
+    "Mata ciliar (APP)",
+    2880.0,
+    3020.0,
+    "Vegetação de preservação permanente (sobre a copa)",
+    18.0
+   ],
+   [
+    "Rodovia",
+    4140.0,
+    4160.0,
+    "Rodovias, ruas e avenidas",
+    0.0
+   ],
+   [
+    "Faixa de domínio",
+    4110.0,
+    4190.0,
+    null,
+    0.0
+   ]
+  ]
+ },
+ "Lr": 414.6537712357142,
+ "H_kN": {
+  "nominal_tipica": 23.213101273760284,
+  "nominal_limite": 22.44177942566003,
+  "sobrecorrente_tipica": 22.180945593140724,
+  "sobrecorrente_limite": 21.741981882504415,
+  "frio": 28.318525812803376,
+  "media": 24.933139536769744
+ },
+ "C_m": {
+  "nominal_tipica": 1267.172147877514,
+  "nominal_limite": 1225.0667199368327,
+  "sobrecorrente_tipica": 1210.828149920071,
+  "sobrecorrente_limite": 1186.8657081296644,
+  "frio": 1545.8704442692488,
+  "media": 1361.0667358717933
+ },
+ "temps": {
+  "nominal_tipica": 51.674749309120386,
+  "nominal_limite": 67.60432661870509,
+  "sobrecorrente_tipica": 73.34685451528163,
+  "sobrecorrente_limite": 83.45394307304672
+ },
+ "n_torres_trecho": 16,
+ "vao_medio_trecho": 400.0,
+ "folga_min": 0.012359770575514517,
+ "governante": {
+  "sobrecorrente_tipica": 10,
+  "nominal_tipica": 5
+ },
+ "quantitativos": {
+  "L_km": 120.0,
+  "vao_medio": 400.0,
+  "Lr": 414.6537712357142,
+  "n_torres": 301,
+  "n_ancoragem": 25,
+  "n_suspensao": 276,
+  "torres_km": 2.5083333333333333,
+  "ancoragem_a_cada_km": 5.0,
+  "fator_arco": 1.0046527882878096,
+  "reserva": 1.015,
+  "condutor_km": 367.1001288403656,
+  "condutor_t": 685.743040673803,
+  "opgw_km": 122.36670961345519,
+  "ehs_km": 122.36670961345519,
+  "ehs_t": 49.68088410306281,
+  "opgw_t": 67.30169028740036,
+  "discos": 18348,
+  "discos_ancoragem": 17,
+  "cadeias_suspensao": 828,
+  "cadeias_ancoragem": 150,
+  "contrapeso_ramal_m": 61.74892192009868,
+  "contrapeso_km": 74.3457019917988,
+  "faixa_ha": 624.0,
+  "perdas_MW": 13.568337537388551,
+  "amortecedores": 3010
+ },
+ "travessias": {
+  "Córrego": {
+   "vao": 8,
+   "torres": [
+    8,
+    9
+   ],
+   "L": 320.0,
+   "x": [
+    2945.0,
+    2955.0
+   ],
+   "linha_tab5": "Águas não navegáveis",
+   "casos": {
+    "nominal_tipica": {
+     "t": 51.674749309120386,
+     "altura": 27.02603409602125,
+     "DV": 7.1189334533968385
+    },
+    "nominal_limite": {
+     "t": 67.60432661870509,
+     "altura": 26.67776203216181,
+     "DV": 6.218933453396838
+    },
+    "sobrecorrente_tipica": {
+     "t": 73.34685451528163,
+     "altura": 26.554484869246153,
+     "DV": 6.361998335240477
+    },
+    "sobrecorrente_limite": {
+     "t": 83.45394307304672,
+     "altura": 26.340311301574957,
+     "DV": 5.6189334533968385
+    }
+   }
+  },
+  "Mata ciliar (APP)": {
+   "vao": 8,
+   "torres": [
+    8,
+    9
+   ],
+   "L": 320.0,
+   "x": [
+    2880.0,
+    3020.0
+   ],
+   "linha_tab5": "Vegetação de preservação permanente (sobre a copa)",
+   "casos": {
+    "nominal_tipica": {
+     "t": 51.674749309120386,
+     "altura": 6.2198182077131605,
+     "DV": 5.475370645113124
+    },
+    "nominal_limite": {
+     "t": 67.60432661870509,
+     "altura": 5.920051422334154,
+     "DV": 4.575370645113123
+    },
+    "sobrecorrente_tipica": {
+     "t": 73.34685451528163,
+     "altura": 5.813940725477096,
+     "DV": 4.775410020395183
+    },
+    "sobrecorrente_limite": {
+     "t": 83.45394307304672,
+     "altura": 5.629587419470454,
+     "DV": 3.9753706451131228
+    }
+   }
+  },
+  "Rodovia": {
+   "vao": 11,
+   "torres": [
+    11,
+    12
+   ],
+   "L": 485.0,
+   "x": [
+    4140.0,
+    4160.0
+   ],
+   "linha_tab5": "Rodovias, ruas e avenidas",
+   "casos": {
+    "nominal_tipica": {
+     "t": 51.674749309120386,
+     "altura": 12.526990788933404,
+     "DV": 9.275370645113123
+    },
+    "nominal_limite": {
+     "t": 67.60432661870509,
+     "altura": 11.774915684927805,
+     "DV": 8.375370645113122
+    },
+    "sobrecorrente_tipica": {
+     "t": 73.34685451528163,
+     "altura": 11.508632301390094,
+     "DV": 8.575410020395182
+    },
+    "sobrecorrente_limite": {
+     "t": 83.45394307304672,
+     "altura": 11.04591665085752,
+     "DV": 7.775370645113123
+    }
+   }
+  }
+ }
+}
