@@ -316,7 +316,8 @@ def quantitativos(torres, vaos, Lr, H):
     disco_anc = 17                                     # premissa: +1 disco na ancoragem
     discos = n_sus * 3 * 16 + n_anc * 3 * 2 * 2 * disco_anc   # ancoragem: 2 lados x cadeia dupla
     from lt230 import contrapeso
-    Lcp12 = contrapeso(12.0)
+    R0_adot = math.floor(R["descargas_extra"]["R0max"])  # R0 que atende 2 desl./100 km/ano
+    Lcp12 = contrapeso(float(R0_adot))
     perdas_kW_km = [c for c in R["selecao_condutor"] if c["nome"] == CONDUTOR["nome"]][0]["perdas_kW_km"]
     return dict(
         L_km=Lkm, vao_medio=Lmed, Lr=Lr, n_torres=n_torres, n_ancoragem=n_anc,
@@ -327,7 +328,7 @@ def quantitativos(torres, vaos, Lr, H):
         ehs_t=L_pr_km * EHS["m"], opgw_t=L_pr_km * OPGW["m"],
         discos=discos, discos_ancoragem=disco_anc,
         cadeias_suspensao=3 * n_sus, cadeias_ancoragem=n_anc * 3 * 2,
-        contrapeso_ramal_m=Lcp12, contrapeso_km=n_torres * 4 * Lcp12 / 1e3,
+        R0_adot=R0_adot, contrapeso_ramal_m=Lcp12, contrapeso_km=n_torres * 4 * Lcp12 / 1e3,
         faixa_ha=Lkm * 1e3 * R["faixa"]["L_adot"] / 1e4,
         perdas_MW=perdas_kW_km * Lkm / 1e3,
         amortecedores=n_torres * 2 * 5,               # ordem de grandeza: 1 por cabo em cada lado da torre (5 cabos)

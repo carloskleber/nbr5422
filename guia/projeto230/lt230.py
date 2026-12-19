@@ -68,8 +68,19 @@ def vp10(T):
     return KTUR[LOCAL["regiao"]] * v_retorno(T)              # 8.2.1.1
 
 
-def vp30(T):
-    return KINT_30S[LOCAL["terreno"]] * vp10(T)              # 8.2.2.1
+KRUG = {"A": 1.08, "B": 1.00, "C": 0.85, "D": 0.67}         # Tabela 1 (4.9.4.2)
+ALFA_ALT = {"A": 0.110, "B": 0.160, "C": 0.220, "D": 0.280}  # Tabela 3 (4.9.4.4)
+
+
+def k_alt(h):
+    """4.9.4.4: Kalt = (z/10)^alfa."""
+    return (h / 10.0) ** ALFA_ALT[LOCAL["terreno"]]
+
+
+def vp30(T, h=10.0):
+    """8.2.2.1 (Emenda 1): VP30s = Kint x Kalt x Krug x VP, com Kalt na altura média do cabo h."""
+    ter = LOCAL["terreno"]
+    return KINT_30S[ter] * k_alt(h) * KRUG[ter] * vp10(T)
 
 
 def vp3(T):
@@ -394,17 +405,19 @@ def para_raios(cab_cond):
 # =========================================================================
 # 4. Isolamento (Seção 9) e balanço (8.9)
 # =========================================================================
-def balanco(T, t_cabo=None, c=CONDUTOR):
-    """8.9.1 a 8.9.5: ângulos médio, máximo e mínimo (graus)."""
-    V = vp30(T)
+def balanco(T, h=10.0, c=CONDUTOR):
+    """8.9.1 a 8.9.5: ângulos médio, máximo e mínimo (graus); h = altura média do cabo
+    para Kalt (8.2.2.1, Emenda 1)."""
+    V = vp30(T, h)
     K = 1.0 if V < 10 else 0.3 + 3.68 * math.exp(-0.163 * V)
     beta = math.degrees(math.atan(K * q0(V) * c["d"] / (peso(c) * VAO["Lp_sobre_Lm_balanco"])))
     sig = 2.25 * (1.0 - math.exp(-V * V / 230.0))
-    return dict(T=T, V30=V, q0=q0(V), K=K, beta=beta, sigma=sig,
+    return dict(T=T, h=h, Kalt=k_alt(h), V30=V, q0=q0(V), K=K, beta=beta, sigma=sig,
                 bmax=beta + 2 * sig, bmin=beta - 2 * sig)
 
 
-def isolamento(atm):
+def isolamento(atm, h_bal=20.0):
+    """h_bal: altura média da fase mais alta (A), para Kalt no balanço (8.2.2.1)."""
     Un, Umax = SISTEMA["Un"], SISTEMA["Umax"]
     ftmo = Umax / Un
     # 9.3.1: número de isoladores pela distância de escoamento (IEC TS 60815)
@@ -421,7 +434,7 @@ def isolamento(atm):
         fl_pp=nc.d_fl_pp(Un, SISTEMA["Fsfl"], kcs, rs, kg_pp, alpha, atm)[0],
         fr_pg=nc.d_fr_pg(SISTEMA["Ufr"], kg, atm)[0],
         fr_pp=nc.d_fr_pp(SISTEMA["Ufr"], kg_pp, atm))
-    b_ff, b_fl = balanco(10), balanco(2)              # 9.6.2.1 a) e b)
+    b_ff, b_fl = balanco(10, h_bal), balanco(2, h_bal)   # 9.6.2.1 a) e b)
     folga = TORRE["folga_ferragem"]
     # distância horizontal do ponto de suspensão à face do montante (e) - 9.6.2
     e_req = {
@@ -430,20 +443,49 @@ def isolamento(atm):
         "frente rápida (sem vento)": d["fr_pg"] + folga,
     }
     e = math.ceil(max(e_req.values()) * 10) / 10.0
-    S = 2 * e + TORRE["largura_montante"]             # espaçamento entre fases
-    # 9.6.3: fases na torre, uma em βmax e outra em βmin
+    # Delta: afastamento horizontal da fase ao eixo = meia largura do tronco + e
+    S = TORRE["largura_tronco"] / 2.0 + e
+    # Distância vertical entre os braços do mesmo lado (A sobre C): o condutor de
+    # cima, em repouso, deve ficar a d + folga do banzo superior do braço de baixo
+    # (pior caso: frente rápida, sem vento, 9.5.1) -> dz = Li + h_braco + d + folga
+    d_vert = max(d["ff_pg"], d["fl_pg"], d["fr_pg"]) + folga
+    dz = math.ceil((Li + TORRE["h_braco"] + d_vert) * 10) / 10.0
+    # 9.6.3: fases na torre, cadeias em βmax e βmin (mesmo sentido), todos os pares
     dfase = {}
     for nome, b, dmin in (("ff", b_ff, d["ff_pp"]), ("fl", b_fl, d["fl_pp"])):
-        dx = Li * (math.sin(math.radians(b["bmax"])) - math.sin(math.radians(b["bmin"])))
-        dfase[nome] = dict(dist=S - dx - 2 * folga, req=dmin)
+        dfase[nome] = dict(dist=dist_fases(fases_rel(S, dz), Li, b["bmax"], b["bmin"]) - 2 * folga,
+                           req=dmin)
     # live-line (7.5) - IEEE 516 via script
     ll_pg, ll_pp = nc.mad_ieee516(Umax, nc.osha_default_T(Umax), LOCAL["alt"])
     R["isolamento"] = dict(USCD=usc, escoamento_min_mm=esc_min, n_isoladores=n_iso,
                            Li=Li, arco=arco, dist=d, balanco_ff=b_ff, balanco_fl=b_fl,
-                           e_req=e_req, e=e, S=S, fases_torre=dfase,
+                           e_req=e_req, e=e, S=S, dz=dz, d_vert=d_vert, fases_torre=dfase,
                            linha_viva=dict(pg=ll_pg, pp=ll_pp,
                                            nr10=nc.nr10(SISTEMA["Un"])))
     return Li, S, d
+
+
+def fases_rel(S, dz):
+    """Posição das fases na torre relativa à fixação da fase mais baixa (C):
+    A (esquerda, em cima), B (direita, no meio), C (esquerda, embaixo)."""
+    return [(-S, dz), (S, dz / 2.0), (-S, 0.0)]
+
+
+def dist_fases(fases, L, bmax, bmin):
+    """Menor distância entre fases com o pêndulo de comprimento L (cadeia, ou flecha +
+    cadeia no meio do vão) de uma fase em bmax e o da outra em bmin, mesmo sentido do
+    vento, testando as duas atribuições (9.6.3, 9.6.4)."""
+    out = 1e9
+    for i in range(3):
+        for j in range(3):
+            if i == j:
+                continue
+            (xi, yi), (xj, yj) = fases[i], fases[j]
+            for bi, bj in ((bmax, bmin), (bmin, bmax)):
+                pi = (xi + L * math.sin(math.radians(bi)), yi - L * math.cos(math.radians(bi)))
+                pj = (xj + L * math.sin(math.radians(bj)), yj - L * math.cos(math.radians(bj)))
+                out = min(out, math.hypot(pi[0] - pj[0], pi[1] - pj[1]))
+    return out
 
 
 # =========================================================================
@@ -564,11 +606,12 @@ def meio_vao(cab, S, Li, d):
     tabela da EN 50341-2-x) e k2 = 0,75."""
     f = cab.f(CLIMA["t_med"])
     out = {}
+    fr = fases_rel(S, R["isolamento"]["dz"])
+    dmin_geo = min(math.hypot(a[0] - b[0], a[1] - b[1]) for i, a in enumerate(fr) for b in fr[i + 1:])
     for nome, T, dmin in (("ff", 10, d["ff_pp"]), ("fl", 2, d["fl_pp"])):
-        b = balanco(T)
-        dx = (f + Li) * (math.sin(math.radians(b["bmax"])) - math.sin(math.radians(b["bmin"])))
-        out[nome] = dict(f=f, dx=dx, dist=S - dx, req=dmin)
-    out["EN50341"] = dict(req=0.65 * math.sqrt(f + Li) + 0.75 * d["ff_pp"], S=S)
+        b = balanco(T, R["isolamento"]["balanco_ff"]["h"])
+        out[nome] = dict(f=f, dist=dist_fases(fr, f + Li, b["bmax"], b["bmin"]), req=dmin)
+    out["EN50341"] = dict(req=0.65 * math.sqrt(f + Li) + 0.75 * d["ff_pp"], S=dmin_geo)
     R["meio_vao"] = out
 
 
@@ -594,7 +637,9 @@ def contrapeso(R0_alvo, rho=None, n=4, a=4.5e-3, prof=0.5, eta=0.70):
 # 6. Faixa de passagem (Seção 17), campos (Seção 10), corona, RI e RA
 # =========================================================================
 def faixa(cab, S, Li, atm):
-    b = balanco(50)                                         # 17.2.2.2 c)
+    # 17.2.2.2 b) e c): altura média das fases no suporte; vento de 30 s, T = 50 anos
+    h_sup = R["altura"]["h_fixacao_cabo"] + R["isolamento"]["dz"] / 2.0
+    b = balanco(50, h_sup)
     t = CLIMA["t_max_med"]
     f = cab.f(t, final=True)
     beta = b["bmax"]                                        # 17.2.2.3 -> 8.9 (βmax)
@@ -606,21 +651,21 @@ def faixa(cab, S, Li, atm):
     return Ladot
 
 
-def geometria(h_fix, f_min_altura, S, Li):
-    """Coordenadas no meio do vão (altura mínima) e na torre."""
-    hpr = h_fix + Li + TORRE["h_pr_acima"]
-    return dict(fases=[(-S, h_fix), (0.0, h_fix), (S, h_fix)],
-                pr=[(-TORRE["xpr"], hpr), (TORRE["xpr"], hpr)])
+def h_pr_torre(h_fix):
+    """Altura dos para-raios na torre: braço superior + h_pr_acima."""
+    return h_fix + R["isolamento"]["dz"] + R["isolamento"]["Li"] + TORRE["h_pr_acima"]
 
 
 def campos(h_meio, h_pr_meio, S, Ladot):
+    """h_meio: altura da fase mais baixa no meio do vão; as outras ficam dz/2 e dz acima."""
     """Campo elétrico (método das imagens, coeficientes de Maxwell) e campo
     magnético (Biot-Savart, sem correntes de retorno no solo) a 1,5 m do solo
     (10.1.4.1). Limites: ANEEL REN 915/2021 [16]."""
     eps0 = 8.854e-12
     c = CONDUTOR
-    xs = [-S, 0.0, S, -TORRE["xpr"], TORRE["xpr"]]
-    ys = [h_meio] * 3 + [h_pr_meio] * 2
+    fr = fases_rel(S, R["isolamento"]["dz"])
+    xs = [p[0] for p in fr] + [-TORRE["xpr"], TORRE["xpr"]]
+    ys = [h_meio + p[1] for p in fr] + [h_pr_meio] * 2
     rs = [c["d"] / 2] * 3 + [OPGW["d"] / 2, EHS["d"] / 2]
     n = 5
     P = np.zeros((n, n))
@@ -661,7 +706,9 @@ def campos(h_meio, h_pr_meio, S, Ladot):
         B.append(math.sqrt(abs(bx) ** 2 + abs(by) ** 2) * 1e6)      # µT (rms)
     E, B = np.array(E), np.array(B)
     borda = Ladot / 2.0
-    ib = np.argmin(np.abs(xg - borda))
+    ib = np.argmin(np.abs(np.abs(xg) - borda) + 1e-9 * xg)
+    ib2 = int(np.argmin(np.abs(xg + borda)))
+    ib = ib if E[ib] >= E[ib2] else ib2                     # borda mais desfavorável
     # gradiente superficial (carga / 2 pi eps0 r), kV/cm rms
     grad = [abs(q[k]) / (2 * math.pi * eps0 * rs[k]) / 1e5 for k in range(3)]
     R["campos"] = dict(h_meio=h_meio, E_max=float(E.max()), B_max=float(B.max()),
@@ -675,6 +722,7 @@ def corona_ri_ra(h_med, S, Ladot, atm):
     """Gradiente superficial na altura média; corona visível (Peek) [19];
     RI pela fórmula CIGRE [20]; RA pela fórmula BPA [21]."""
     grad = campos_grad_altura(h_med, S)
+    fr = fases_rel(S, R["isolamento"]["dz"])
     r_cm = CONDUTOR["d"] / 2 * 100
     delta = atm.delta
     m = 0.82                                   # fator de superfície (cabo encordoado)
@@ -682,18 +730,19 @@ def corona_ri_ra(h_med, S, Ladot, atm):
     gmax = max(grad)
     # RI (CIGRE, tempo bom, 0,5 MHz) a D metros da fase mais próxima; soma das fases
     borda = Ladot / 2.0
-    xs = [-S, 0.0, S]
+    xs = [p[0] for p in fr]
+    hs = [h_med + p[1] for p in fr]
     ri = []
-    for x, g in zip(xs, grad):
-        D = math.hypot(borda - x, h_med)
+    for x, h, g in zip(xs, hs, grad):
+        D = math.hypot(borda + abs(x) * (1 if x < 0 else -1), h)       # borda do lado de A e C
         ri.append(3.5 * g + 12 * r_cm - 33 * math.log10(D / 20.0) - 30.0)
     ri_tot = max(ri) if max(ri) - sorted(ri)[-2] >= 3 else (max(ri) + sorted(ri)[-2]) / 2 + 1.5
     # RA (BPA, chuva L50): SLA = 120 log g + 55 log d - 11,4 log D + AN0,
     # d em cm, AN0 = -115,4 dBA para n < 3 subcondutores (EPRI Red Book [21])
     d_cm = CONDUTOR["d"] * 100
     ra = [120 * math.log10(g) + 55 * math.log10(d_cm)
-          - 11.4 * math.log10(math.hypot(borda - x, h_med - 1.5)) - 115.4
-          for x, g in zip(xs, grad)]
+          - 11.4 * math.log10(math.hypot(borda + abs(x) * (1 if x < 0 else -1), h - 1.5)) - 115.4
+          for x, h, g in zip(xs, hs, grad)]
     ra_tot = 10 * math.log10(sum(10 ** (v / 10) for v in ra))
     # campo de sinal AM mínimo típico 66 dBµV/m (premissa) -> SNR
     R["corona"] = dict(grad=[float(g) for g in grad], gmax=gmax, Ev=Ev, razao=gmax / Ev,
@@ -702,9 +751,10 @@ def corona_ri_ra(h_med, S, Ladot, atm):
 
 def campos_grad_altura(h, S):
     eps0 = 8.854e-12
-    xs = [-S, 0.0, S, -TORRE["xpr"], TORRE["xpr"]]
-    hpr = h + R["isolamento"]["Li"] + TORRE["h_pr_acima"] - 2.0   # PR com flecha menor
-    ys = [h] * 3 + [hpr] * 2
+    fr = fases_rel(S, R["isolamento"]["dz"])
+    xs = [p[0] for p in fr] + [-TORRE["xpr"], TORRE["xpr"]]
+    hpr = h + R["isolamento"]["dz"] + R["isolamento"]["Li"] + TORRE["h_pr_acima"] - 2.0   # PR com flecha menor
+    ys = [h + p[1] for p in fr] + [hpr] * 2
     rs = [CONDUTOR["d"] / 2] * 3 + [OPGW["d"] / 2, EHS["d"] / 2]
     n = 5
     P = np.zeros((n, n))
@@ -729,11 +779,16 @@ def p_exc(I):
 
 
 def descargas(h_fix, f_cond, f_pr, S, Li):
+    """h_fix: fixação da fase mais baixa. Blindagem: a fase mais exposta é a de cima
+    (A); backflashover: a de menor acoplamento com os para-raios (a de baixo, C)."""
     Ng = LOCAL["Ng"]
-    hpr_t = h_fix + Li + TORRE["h_pr_acima"]
+    hpr_t = h_pr_torre(h_fix)
     ypr = hpr_t - 2.0 / 3.0 * f_pr                  # alturas médias
-    yc = h_fix - 2.0 / 3.0 * f_cond
-    xpr, xc = TORRE["xpr"], S
+    fr = fases_rel(S, R["isolamento"]["dz"])
+    ys_f = [h_fix - 2.0 / 3.0 * f_cond + p[1] for p in fr]
+    xs_f = [p[0] for p in fr]
+    yc = ys_f[0]                                    # fase A (mais alta, mais exposta)
+    xpr, xc = TORRE["xpr"], abs(xs_f[0])
     # --- blindagem: modelo eletrogeométrico 2D (IEEE 1243)
     U50 = SISTEMA["Ufr"] / (1 - 1.3 * 0.03)
     Zc = 60 * math.log(2 * yc / (CONDUTOR["d"] / 2)) * 0.9  # c/ corona aprox.
@@ -750,8 +805,7 @@ def descargas(h_fix, f_cond, f_pr, S, Li):
             th = math.pi * k / N                     # 0 .. pi (semicírculo superior)
             px, py = xc + rc * math.cos(th), yc + rc * math.sin(th)
             livre = (py > rg and math.hypot(px - xpr, py - ypr) > rc
-                     and math.hypot(px + xpr, py - ypr) > rc
-                     and math.hypot(px, py - yc) > rc - 1e-9)
+                     and math.hypot(px + xpr, py - ypr) > rc)
             if prev is not None and livre and prev[1]:
                 exp += abs(px - prev[0])
             prev = (px, livre)
@@ -760,7 +814,7 @@ def descargas(h_fix, f_cond, f_pr, S, Li):
     dI = Is[1] - Is[0]
     dens = -(np.array([p_exc(i + 0.01) for i in Is]) - np.array([p_exc(i) for i in Is])) / 0.01
     dcs = np.array([Dc(i) for i in Is])
-    sffor = 2 * 0.1 * Ng * float(np.sum(dcs * dens) * dI)   # 2 fases externas, /100 km/ano
+    sffor = 0.1 * Ng * float(np.sum(dcs * dens) * dI)   # fase A (B fica abaixo e mais blindada), /100 km/ano
     Imax = float(Is[np.argmax(dcs <= 1e-6)]) if np.any(dcs <= 1e-6) else None
     # --- backflashover: método simplificado CIGRE/Hileman
     r_pr = 0.5 * (OPGW["d"] + EHS["d"]) / 2
@@ -768,9 +822,12 @@ def descargas(h_fix, f_cond, f_pr, S, Li):
     Z11 = 60 * math.log(2 * ypr / r_pr)
     Z12 = 60 * math.log(math.hypot(b, 2 * ypr) / b)
     Zg = (Z11 + Z12) / 2.0
-    Z1c = 60 * math.log(math.hypot(xc - xpr, ypr + yc) / math.hypot(xc - xpr, ypr - yc))
-    Z2c = 60 * math.log(math.hypot(xc + xpr, ypr + yc) / math.hypot(xc + xpr, ypr - yc))
-    C = (Z1c + Z2c) / (Z11 + Z12)
+    Cs = []
+    for x, y in zip(xs_f, ys_f):
+        Z1c = 60 * math.log(math.hypot(x - xpr, ypr + y) / math.hypot(x - xpr, ypr - y))
+        Z2c = 60 * math.log(math.hypot(x + xpr, ypr + y) / math.hypot(x + xpr, ypr - y))
+        Cs.append((Z1c + Z2c) / (Z11 + Z12))
+    C = min(Cs)                                     # fase de menor acoplamento (C, a mais baixa)
     Ts = VAO["regulador"] / (0.9 * 300.0)           # µs
     vpf = 0.7 * SISTEMA["Umax"] * SQ2 / SQ3         # valor médio aproximado (kV)
     NL = Ng * (28 * hpr_t ** 0.6 + b) / 10.0        # descargas/100 km/ano (Eriksson)
@@ -800,7 +857,10 @@ def descargas(h_fix, f_cond, f_pr, S, Li):
     R["descargas"] = dict(Ng=Ng, NL=NL, U50=U50, Zc=Zc, Ic_blindagem=Ic, Imax_blindagem=Imax,
                           SFFOR=sffor, Zg=Zg, C=C, backflash=res,
                           total_R0=res[TORRE["R0"]]["BFR"] + sffor,
-                          ang_blindagem=math.degrees(math.atan((xc - xpr) / (ypr - yc))))
+                          ang_blindagem=math.degrees(math.atan((xc - xpr) / (ypr - yc))),
+                          ang_blindagem_torre=math.degrees(math.atan(
+                              (xc - xpr) / (TORRE["h_pr_acima"] + Li))),
+                          C_fases=Cs)
 
 
 # =========================================================================
@@ -865,7 +925,7 @@ def cargas(cab, prs, h_fix, Li):
     pr_out = {}
     for nome, d in prs.items():
         pr = OPGW if nome == OPGW["nome"] else EHS
-        hp = h_fix + Li + TORRE["h_pr_acima"]
+        hp = h_pr_torre(h_fix)
         Acx = q0(V10) * Cx_cabo(pr["d"]) * GC(hp - 2.0) * GL(Lm) * pr["d"] * Lm
         Tmd_pr = d["H_maior_duracao"]
         pr_out[nome] = dict(V=1.15 * peso(pr) * VAO["peso_max"],
@@ -894,28 +954,35 @@ def cargas(cab, prs, h_fix, Li):
 def main():
     atm = clima()
     temps = termico()                       # 4 temperaturas de projeto
-    Li, S, d = isolamento(atm)
+    Li, S, d = isolamento(atm)              # 1.ª passada (Kalt com altura estimada)
     cab = mecanico(temps)
     prs = para_raios(cab)
     dvs = distancias_verticais(atm)
     distancia_horizontal(atm)
     h_mis = altura_torre(cab, temps, dvs, Li)
     h_fix = h_mis - Li
+    # 2.ª passada do isolamento com a altura média real da fase A (Kalt, 8.2.2.1)
+    h_bal = h_fix + R["isolamento"]["dz"] - 2.0 / 3.0 * cab.f(CLIMA["t_med"])
+    Li, S, d = isolamento(atm, h_bal)
     travessia_rodovia(cab, temps, dvs, h_mis, Li)
     Lf = faixa(cab, S, Li, atm)
     # campos: altura mínima no meio do vão regulador na pior condição (lim. sobrecorrente)
     f_pior = max(cab.f(t) for t in temps.values())
     pr0 = prs[OPGW["nome"]]["cabo"]
     f_pr = pr0.f(CLIMA["t_med"])
-    campos(h_fix - f_pior, h_fix + Li + TORRE["h_pr_acima"] - f_pr, S, Lf)
+    campos(h_fix - f_pior, h_pr_torre(h_fix) - f_pr, S, Lf)
     h_med = h_fix - 2.0 / 3.0 * cab.f(CLIMA["t_med"])
     corona_ri_ra(h_med, S, Lf, atm)
     descargas(h_fix, cab.f(CLIMA["t_med"]), f_pr, S, Li)
     cargas(cab, prs, h_fix, Li)
     estudo_alternativas(temps, dvs, Li)
     meio_vao(cab, S, Li, d)
-    R["geometria"] = dict(S=S, Li=Li, h_misula=h_mis, h_fix=h_fix,
-                          h_pr=h_mis + TORRE["h_pr_acima"], xpr=TORRE["xpr"])
+    dz = R["isolamento"]["dz"]
+    R["geometria"] = dict(configuracao="delta", S=S, dz=dz, Li=Li, h_misula=h_mis, h_fix=h_fix,
+                          fases={n: (x, h_fix + y) for n, (x, y) in zip("ABC", fases_rel(S, dz))},
+                          bracos={"A": h_mis + dz, "B": h_mis + dz / 2, "C": h_mis},
+                          h_pr=h_pr_torre(h_fix), xpr=TORRE["xpr"],
+                          largura_tronco=TORRE["largura_tronco"], h_braco=TORRE["h_braco"])
     with open(os.path.join(HERE, "resultados.json"), "w") as fp:
         json.dump(R, fp, indent=1, ensure_ascii=False, default=float)
     escrever_md()
@@ -960,12 +1027,13 @@ def escrever_md():
         p(f"| {k} | {v:.3f} |")
     for nm in ("balanco_ff", "balanco_fl"):
         b = i[nm]
-        p(f"\n{nm}: T = {b['T']} anos, V30 = {b['V30']:.2f} m/s, q0 = {b['q0']:.1f} Pa, K = {b['K']:.4f}, "
+        p(f"\n{nm}: T = {b['T']} anos, h = {b['h']:.1f} m, Kalt = {b['Kalt']:.3f}, V30 = {b['V30']:.2f} m/s, q0 = {b['q0']:.1f} Pa, K = {b['K']:.4f}, "
           f"β = {b['beta']:.2f}°, σ = {b['sigma']:.2f}°, βmax = {b['bmax']:.2f}°, βmin = {b['bmin']:.2f}°")
-    p("\n| Requisito de afastamento à face do montante | e (m) |\n|---|---|")
+    p("\n| Requisito de afastamento à face do tronco | e (m) |\n|---|---|")
     for k, v in i["e_req"].items():
         p(f"| {k} | {v:.2f} |")
-    p(f"\ne adotado = {i['e']:.2f} m; S = {i['S']:.2f} m")
+    p(f"\ne adotado = {i['e']:.2f} m; afastamento das fases ao eixo = {i['S']:.2f} m; "
+      f"distância vertical entre braços do mesmo lado = {i['dz']:.2f} m (d vertical = {i['d_vert']:.2f} m)")
     for k, v in i["fases_torre"].items():
         p(f"\nFases na torre ({k}): distância = {v['dist']:.2f} m ≥ {v['req']:.2f} m")
     ll = i["linha_viva"]
@@ -1034,8 +1102,8 @@ def escrever_md():
     p("\n## Distância entre fases no meio do vão (9.6.4)\n")
     for k in ("ff", "fl"):
         v = mv[k]
-        p(f"- {k}: f = {v['f']:.2f} m; deslocamento relativo = {v['dx']:.2f} m; distância = {v['dist']:.2f} m ≥ {v['req']:.2f} m")
-    p(f"- EN 50341-1/TB 348: requerido {mv['EN50341']['req']:.2f} m ≤ S = {mv['EN50341']['S']:.2f} m")
+        p(f"- {k}: f = {v['f']:.2f} m; menor distância entre fases (βmáx x βmín) = {v['dist']:.2f} m ≥ {v['req']:.2f} m")
+    p(f"- EN 50341-1/TB 348: requerido {mv['EN50341']['req']:.2f} m ≤ menor distância geométrica entre fases = {mv['EN50341']['S']:.2f} m")
     cg = R["cargas"]
     p("\n## Cargas na torre S (por fase, valores de projeto já ponderados, kN)\n")
     p(f"W_ins = {cg['W_ins']:.0f} N; Si = {cg['Si']:.3f} m²; Ai10 = {cg['Ai10']:.0f} N; Ai3 = {cg['Ai3']:.0f} N; "

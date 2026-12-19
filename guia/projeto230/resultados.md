@@ -54,21 +54,21 @@ USCD = 34.7 mm/kV; escoamento mínimo = 4848 mm; n = 16 isoladores; Li = 2.94 m;
 | fr_pg | 2.137 |
 | fr_pp | 2.406 |
 
-balanco_ff: T = 10 anos, V30 = 30.80 m/s, q0 = 527.9 Pa, K = 0.3243, β = 23.12°, σ = 2.21°, βmax = 27.55°, βmin = 18.69°
+balanco_ff: T = 10 anos, h = 21.6 m, Kalt = 1.131, V30 = 34.84 m/s, q0 = 675.3 Pa, K = 0.3126, β = 27.76°, σ = 2.24°, βmax = 32.24°, βmin = 23.29°
 
-balanco_fl: T = 2 anos, V30 = 23.25 m/s, q0 = 300.9 Pa, K = 0.3831, β = 16.04°, σ = 2.04°, βmax = 20.11°, βmin = 11.97°
+balanco_fl: T = 2 anos, h = 21.6 m, Kalt = 1.131, V30 = 26.30 m/s, q0 = 384.9 Pa, K = 0.3506, β = 18.60°, σ = 2.14°, βmax = 22.88°, βmin = 14.32°
 
-| Requisito de afastamento à face do montante | e (m) |
+| Requisito de afastamento à face do tronco | e (m) |
 |---|---|
-| frequência fundamental (β máx, T=10 anos) | 1.97 |
-| frente lenta (β máx, T=2 anos) | 2.81 |
+| frequência fundamental (β máx, T=10 anos) | 2.17 |
+| frente lenta (β máx, T=2 anos) | 2.94 |
 | frente rápida (sem vento) | 2.29 |
 
-e adotado = 2.90 m; S = 6.60 m
+e adotado = 3.00 m; afastamento das fases ao eixo = 3.80 m; distância vertical entre braços do mesmo lado = 6.30 m (d vertical = 2.29 m)
 
-Fases na torre (ff): distância = 5.88 m ≥ 0.71 m
+Fases na torre (ff): distância = 5.80 m ≥ 0.71 m
 
-Fases na torre (fl): distância = 5.90 m ≥ 1.98 m
+Fases na torre (fl): distância = 5.87 m ≥ 1.98 m
 
 Linha viva (IEEE 516, T OSHA): p-t = 2.01 m; p-p = 3.08 m; NR-10 Rr/Rc = (1.8, 3.8)
 
@@ -136,30 +136,30 @@ Travessia de rodovia (vão 380 m, rodovia a 120 m da torre):
 
 ## Faixa de passagem
 
-V30(50) = 37.42 m/s; βmax = 35.41°; t = 34.0 °C; flecha = 18.93 m; b = 6.60; d = 12.67; D = 5.86; L calc = 50.26 m; L adot = 52 m
+V30(50) = 44.78 m/s; βmax = 44.58°; t = 34.0 °C; flecha = 18.93 m; b = 3.80; d = 15.35; D = 5.86; L calc = 50.02 m; L adot = 52 m
 
 ## Campos a 1,5 m (altura mínima no meio do vão)
 
-h = 6.76 m; E máx = 4.99 kV/m; B máx = 39.65 µT; na borda (x = 26.0 m): E = 0.386 kV/m, B = 3.48 µT; limites {'E_ocup': 8.33, 'E_pub': 4.17, 'B_ocup': 1000.0, 'B_pub': 200.0}
+h = 6.76 m; E máx = 4.40 kV/m; B máx = 26.62 µT; na borda (x = 26.0 m): E = 0.313 kV/m, B = 2.72 µT; limites {'E_ocup': 8.33, 'E_pub': 4.17, 'B_ocup': 1000.0, 'B_pub': 200.0}
 
-Corona: gradientes = [13.91, 14.85, 13.9] kV/cm; Ev (Peek) = 20.03 kV/cm; razão = 0.74; RI borda = 36.5 dBµV/m; SNR = 29.5 dB; RA borda (chuva) = 39.1 dBA
+Corona: gradientes = [14.55, 13.97, 14.48] kV/cm; Ev (Peek) = 20.03 kV/cm; razão = 0.73; RI borda = 34.2 dBµV/m; SNR = 31.8 dB; RA borda (chuva) = 38.7 dBA
 
 ## Descargas atmosféricas
 
-Ng = 6.0; NL = 149.3 /100 km/ano; U50 = 1113 kV; Zc = 408 Ω; Ic blindagem = 5.46 kA; Imax = 5.457394882039655; SFFOR = 0.000; Zg = 325 Ω; C = 0.226; ângulo de blindagem = 13.9°
+Ng = 6.0; NL = 160.9 /100 km/ano; U50 = 1113 kV; Zc = 427 Ω; Ic blindagem = 5.22 kA; Imax = 7.171813891279721; SFFOR = 0.003; Zg = 352 Ω; C = 0.180; ângulo de blindagem = 7.5°
 
 | R0 (Ω) | Ic (kA) | BFR (/100 km/ano) |
 |---|---|---|
-| 8 | 182 | 0.89 |
-| 10 | 152 | 1.41 |
-| 12 | 132 | 2.02 |
-| 15 | 112 | 3.04 |
-| 20 | 93 | 4.87 |
-| 30 | 75 | 8.27 |
+| 8 | 170 | 1.14 |
+| 10 | 141 | 1.83 |
+| 12 | 123 | 2.63 |
+| 15 | 104 | 3.99 |
+| 20 | 85 | 6.45 |
+| 30 | 68 | 11.11 |
 
-Total com R0 = 20.0 Ω: 4.87 desligamentos/100 km/ano
+Total com R0 = 20.0 Ω: 6.45 desligamentos/100 km/ano
 
-R0 máximo para 2 desl./100 km/ano: 11.931013815074547; comprimento de cada um de 4 ramais de contrapeso (ρ = 1000.0 Ω·m): {10.0: 77, 15.0: 47, 20.0: 34} m
+R0 máximo para 2 desl./100 km/ano: 10.414692085991963; comprimento de cada um de 4 ramais de contrapeso (ρ = 1000.0 Ω·m): {10.0: 77, 15.0: 47, 20.0: 34} m
 
 ## Alternativas H/p x vão
 
@@ -183,9 +183,9 @@ R0 máximo para 2 desl./100 km/ano: 11.931013815074547; comprimento de cada um d
 
 ## Distância entre fases no meio do vão (9.6.4)
 
-- ff: f = 18.41 m; deslocamento relativo = 3.03 m; distância = 3.57 m ≥ 0.71 m
-- fl: f = 18.41 m; deslocamento relativo = 2.91 m; distância = 3.69 m ≥ 1.98 m
-- EN 50341-1/TB 348: requerido 3.53 m ≤ S = 6.60 m
+- ff: f = 18.41 m; menor distância entre fases (βmáx x βmín) = 4.92 m ≥ 0.71 m
+- fl: f = 18.41 m; menor distância entre fases (βmáx x βmín) = 5.06 m ≥ 1.98 m
+- EN 50341-1/TB 348: requerido 3.53 m ≤ menor distância geométrica entre fases = 6.30 m
 
 ## Cargas na torre S (por fase, valores de projeto já ponderados, kN)
 
@@ -202,8 +202,8 @@ W_ins = 775 N; Si = 0.596 m²; Ai10 = 1080 N; Ai3 = 2382 N; T10 = 59.71 kN; T3 =
 
 Para-raios (por cabo, kN):
 
-- OPGW 14,0 mm (24 FO): V = 4.19; T (vento 10 min) = 11.59; L contenção = 11.56; V contenção = 2.93
-- Aço EHS 3/8": V = 3.09; T (vento 10 min) = 7.91; L contenção = 8.53; V contenção = 2.16
+- OPGW 14,0 mm (24 FO): V = 4.19; T (vento 10 min) = 11.86; L contenção = 11.56; V contenção = 2.93
+- Aço EHS 3/8": V = 3.09; T (vento 10 min) = 8.09; L contenção = 8.53; V contenção = 2.16
 
 Vento na torre (θ = 0):
 

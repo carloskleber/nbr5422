@@ -99,8 +99,9 @@
   "discos_ancoragem": 17,
   "cadeias_suspensao": 828,
   "cadeias_ancoragem": 150,
-  "contrapeso_ramal_m": 61.74892192009868,
-  "contrapeso_km": 74.3457019917988,
+  "R0_adot": 10,
+  "contrapeso_ramal_m": 76.53986053180112,
+  "contrapeso_km": 92.15399208028856,
   "faixa_ha": 624.0,
   "perdas_MW": 13.568337537388551,
   "amortecedores": 3010

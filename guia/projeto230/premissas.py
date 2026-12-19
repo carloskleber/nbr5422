@@ -103,12 +103,16 @@ VAO = dict(
     deflexao=2.0,         # graus, ângulo máximo da torre de suspensão S
 )
 
-# Torre de suspensão "S" (autoportante, fases em horizontal, fase central na janela)
+# Torre de suspensão "S": autoportante, circuito simples em DELTA (triangular
+# assimétrico): duas fases de um lado do tronco (A em cima, C embaixo) e uma do
+# outro (B, em altura intermediária). Cadeias em I na ponta de cada braço.
 TORRE = dict(
-    largura_montante=0.80,   # m, largura do montante da janela
+    configuracao="delta",
+    largura_tronco=1.60,     # m, largura do tronco na altura dos braços (face a face)
+    h_braco=1.00,            # m, altura do braço (banzo inferior ao superior)
     folga_ferragem=0.15,     # m, raio das ferragens/anel em relação ao eixo do condutor
-    h_pr_acima=5.5,          # m, altura dos para-raios acima do ponto de suspensão
-    xpr=4.2,                 # m, afastamento horizontal dos para-raios do eixo
+    h_pr_acima=5.0,          # m, altura dos para-raios acima do braço superior
+    xpr=2.6,                 # m, afastamento horizontal dos para-raios do eixo
     R0=20.0,                 # ohm, resistência de aterramento de baixa frequência (alvo)
     sobrecarga_montagem=2.0e3,   # N (12.3.5 d)
 )
