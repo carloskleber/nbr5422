@@ -1,0 +1,17 @@
+n,tipo,x_m,z_m,ext_m,h_misula_m,y_fix_m,vao_vante_m,desnivel_m,Lv_m,Lp_frio_m,Lp_media_m,Lp_quente_m,folga_min_m,cond_governante,obst_governante
+1,A,0,800.00,+0,27.56,827.56,400,-3.88,,,,,0.09,sobrecorrente_tipica,Locais onde circulam máquinas agrícolas
+2,S,400,796.12,+0,30.50,823.69,455,12.00,428,372,379,385,0.52,sobrecorrente_tipica,Locais onde circulam máquinas agrícolas
+3,S,855,808.12,+0,30.50,835.69,445,31.64,450,381,389,397,1.68,sobrecorrente_tipica,Locais onde circulam máquinas agrícolas
+4,S,1300,842.76,-3,27.50,867.33,295,-15.27,370,559,537,515,0.35,nominal_tipica,Locais onde circulam máquinas agrícolas
+5,S,1595,824.50,+0,30.50,852.06,480,-22.53,388,380,381,382,0.16,sobrecorrente_tipica,Locais onde circulam máquinas agrícolas
+6,S,2075,801.97,+0,30.50,829.53,420,-13.47,450,427,430,433,0.01,sobrecorrente_tipica,Locais onde circulam máquinas agrícolas
+7,S,2495,794.50,-6,24.50,816.06,305,-20.83,362,418,412,405,0.42,nominal_tipica,Locais onde circulam máquinas agrícolas
+8,S,2800,767.66,+0,30.50,795.23,320,0.18,312,206,219,231,0.74,nominal_tipica,Vegetação de preservação permanente (sobre a copa)
+9,S,3120,773.85,-6,24.50,795.41,305,21.12,312,207,219,231,0.46,nominal_tipica,Locais onde circulam máquinas agrícolas
+10,S,3425,791.96,-3,27.50,816.53,410,14.91,358,408,402,396,0.49,sobrecorrente_tipica,Locais onde circulam máquinas agrícolas
+11,S,3835,803.88,+0,30.50,831.44,485,0.04,448,503,497,490,0.22,sobrecorrente_tipica,Locais onde circulam máquinas agrícolas
+12,S,4320,803.92,+0,30.50,831.48,415,3.22,450,438,440,441,0.02,sobrecorrente_tipica,Locais onde circulam máquinas agrícolas
+13,S,4735,807.13,+0,30.50,834.70,410,13.36,412,374,379,383,0.01,sobrecorrente_tipica,Locais onde circulam máquinas agrícolas
+14,S,5145,820.49,+0,30.50,848.06,475,10.08,442,460,458,456,0.37,sobrecorrente_tipica,Locais onde circulam máquinas agrícolas
+15,S,5620,830.58,+0,30.50,858.14,380,-11.68,428,508,498,489,1.96,nominal_tipica,Locais onde circulam máquinas agrícolas
+16,A,6000,824.89,-6,21.56,846.46,,,,,,,,,
