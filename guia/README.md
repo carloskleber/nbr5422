@@ -1,6 +1,6 @@
 # Cálculos do Guia de Aplicação da NBR 5422
 
-Rotinas de cálculo usadas nas tabelas e figuras do *NBR 5422:2024 – Guia de Aplicação* (C. K. C. Arruda, licença CC BY 4.0 para o PDF). Python 3; `aterramento.py` e `projeto230/` usam numpy.
+Rotinas de cálculo usadas nas tabelas e figuras do *NBR 5422:2024 – Guia de Aplicação* (C. K. C. Arruda, licença CC BY 4.0 para o PDF). Python 3; `aterramento.py`, `meteorologia.py` e `projeto230/` usam numpy.
 
 | Script | O que calcula | Saída em `resultados/` |
 |---|---|---|
@@ -8,6 +8,7 @@ Rotinas de cálculo usadas nas tabelas e figuras do *NBR 5422:2024 – Guia de A
 | `cabos.py` | Tabela informativa de cabos CAA, CA e CAL (dados de catálogo com fontes no cabeçalho). | `cabos.csv` |
 | `flechas.py` | Flecha por cabo, vão (200 a 600 m) e temperatura (15 a 90 °C), com referência H/p = 1125 m (Tab. 16) ou EDS 18 %. | `flechas.csv` |
 | `faixa.py` | Largura da faixa pelo balanço (17.2.2) por tensão e configuração (horizontal, triangular, vertical). | `faixa.csv` |
+| `meteorologia.py` | Sensibilidade aos dados meteorológicos (cap. 5): dispersão de $V_T$ pelo Anexo A em função dos anos de registro (Monte Carlo), fator $G_L$, período de retorno equivalente de uma linha com $k$ trechos independentes e resfriamento convectivo em vento fraco (CIGRE TB 601). Usa numpy. | `meteo_gumbel.csv`, `meteo_GL.csv`, `meteo_comprimento.csv`, `meteo_conveccao.csv` |
 | `aterramento.py` | Resistência de contrapesos radiais (fórmula de Sunde e método do potencial médio) e elevação de potencial com e sem para-raios (escada infinita). Exemplo didático do cap. 15. | saída no terminal |
 | `projeto230/lt230.py` | Projeto exemplo de LT 230 kV pela NBR 5422:2024 (premissas em `premissas.py`, memorial em `MEMORIAL.md`). Usado nos cap. 6, 11, 12, 15 e 18. | `projeto230/resultados.md`, `resultados.json` |
 
@@ -16,7 +17,7 @@ Para regenerar tudo:
 ```sh
 cd guia
 python3 distancias.py && python3 cabos.py && python3 flechas.py && python3 faixa.py
-python3 aterramento.py
+python3 aterramento.py && python3 meteorologia.py
 (cd projeto230 && python3 lt230.py)
 ```
 
