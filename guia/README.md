@@ -10,6 +10,7 @@ Rotinas de cálculo usadas nas tabelas e figuras do *NBR 5422:2024 – Guia de A
 | `faixa.py` | Largura da faixa pelo balanço (17.2.2) por tensão e configuração (horizontal, triangular, vertical). | `faixa.csv` |
 | `aterramento.py` | Resistência de contrapesos radiais (fórmula de Sunde e método do potencial médio) e elevação de potencial com e sem para-raios (escada infinita). Exemplo didático do cap. 15. | saída no terminal |
 | `projeto230/lt230.py` | Projeto exemplo de LT 230 kV pela NBR 5422:2024 (premissas em `premissas.py`, memorial em `MEMORIAL.md`). Usado nos cap. 6, 11, 12, 15 e 18. | `projeto230/resultados.md`, `resultados.json` |
+| `projeto230/perfil.py` | Plotação do exemplo 230 kV num trecho hipotético de 6 km (catenária em vão desnivelado, vão regulador iterativo, quatro pares temperatura/distância, vão de peso e arrancamento) e estimativa de quantitativos para 120 km. Cap. 18. Rodar depois de `lt230.py`. | `exemplo230_terreno.csv`, `exemplo230_torres.csv`, `exemplo230_cabos.csv`, `exemplo230_perfil.json` |
 
 Para regenerar tudo:
 
@@ -17,7 +18,7 @@ Para regenerar tudo:
 cd guia
 python3 distancias.py && python3 cabos.py && python3 flechas.py && python3 faixa.py
 python3 aterramento.py
-(cd projeto230 && python3 lt230.py)
+(cd projeto230 && python3 lt230.py && python3 perfil.py)
 ```
 
 As premissas de cada estudo estão no docstring do script. Os casos de flecha e de faixa são **ilustrativos** (clima, geometria de torre e cadeias hipotéticos) e não substituem o projeto de uma linha real.
