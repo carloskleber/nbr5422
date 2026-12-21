@@ -14,14 +14,14 @@
 | Correntes do edital (premissa) | 800 A em regime nominal, 1 000 A em sobrecorrente | Edital; NBR 5422 Seção 5 |
 | Condutor | 1 × CAA 1113 kcmil Bluejay 45/7 por fase | §5 |
 | Temperaturas de projeto (típ./lim.) | nominal 51,7 / 67,6 °C; sobrecorrente 73,3 / 83,5 °C | §5 (Seção 6) |
-| Para-raios | 1 OPGW 14 mm + 1 aço EHS 3/8" | §7, §11 |
+| Para-raios | 1 OPGW 14 mm, num mastro sobre o eixo da torre | §7, §11 |
 | Isolamento | cadeia I com 16 discos de vidro U120B, Li = 2,94 m | §6 (9.3.1) |
-| Cabeça da torre S | fases em horizontal, S = 6,60 m; afastamento à face do montante e = 2,90 m | §6 (8.9, 9.6) |
+| Cabeça da torre S | delta (A e C de um lado do tronco, B do outro a meia altura); fases a 3,80 m do eixo, e = 3,00 m, Δz entre braços de A e C = 6,30 m | §6 (8.9, 9.6) |
 | Tração de governo | H/p = 1 500 m a 10 °C, condição inicial (20,5 % da carga de ruptura), com amortecedores | §7 (11.2, 11.3) |
-| Vão regulador / altura da mísula | 450 m / 30,5 m (cabo a 27,56 m; para-raios a 36,0 m) | §8 (Seção 7) |
-| Faixa de passagem | 52 m (calculado 50,3 m) | §9 (Seção 17) |
-| Campos a 1,5 m | E máx. 4,99 kV/m, B máx. 39,7 µT; na borda 0,39 kV/m e 3,5 µT | §10 (Seção 10) |
-| Descargas atmosféricas | R0 ≤ 12 Ω por torre, total ≈ 2 desligamentos/100 km/ano | §11 |
+| Vão regulador / altura da mísula | 450 m / 30,5 m na fase C, a mais baixa (cabos a 27,56, 30,71 e 33,86 m; para-raios a 41,8 m) | §8 (Seção 7) |
+| Faixa de passagem | 52 m (calculado 50,0 m) | §9 (Seção 17) |
+| Campos a 1,5 m | E máx. 4,38 kV/m, B máx. 26,6 µT; na borda 0,33 kV/m e 2,7 µT | §10 (Seção 10) |
+| Descargas atmosféricas | R0 ≤ 8 Ω por torre, total ≈ 1,6 desligamento/100 km/ano (1,48 retorno + 0,12 falha de blindagem) | §11 |
 | Período de retorno estrutural | T = 150 anos (IEC 60826 nível 2) | §4, §12 |
 
 ---
@@ -166,46 +166,55 @@ Como d_fr (2,14 m) é maior que d_ff, 9.5.3.3 exige o **estudo de desempenho a d
 
 | Vento | V30 (m/s) | q0 (Pa) | K | β médio | σβ | βmáx | βmín |
 |---|---|---|---|---|---|---|---|
-| T = 10 anos (freq. fundamental) | 30,80 | 527,9 | 0,324 | 23,1° | 2,21° | **27,6°** | 18,7° |
-| T = 2 anos (frente lenta) | 23,25 | 300,9 | 0,383 | 16,0° | 2,04° | **20,1°** | 12,0° |
-| T = 50 anos (faixa) | 37,42 | – | – | – | – | 35,4° | – |
+| T = 10 anos (freq. fundamental) | 34,84 | 675,3 | 0,313 | 27,8° | 2,24° | **32,2°** | 23,3° |
+| T = 2 anos (frente lenta) | 26,30 | 384,9 | 0,351 | 18,6° | 2,14° | **22,9°** | 14,3° |
+| T = 50 anos (faixa) | 44,78 | 1 115,6 | 0,302 | 40,1° | 2,25° | 44,6° | 35,6° |
+
+**Emenda 1 (8.2.2.1):** V30 = Kint · Kalt · Krug · VP, com Kalt = (h/10)^0,16 e Krug = 1,00 (categoria B). Para a janela, h é a altura média da fase mais alta (A) no vão, 33,86 − ⅔ · 18,41 = 21,6 m, Kalt = 1,131. Para a faixa, h é a média das alturas de fixação das três fases, 30,71 m (17.2.2.2 b), Kalt = 1,197. Sem Kalt (h = 10 m) os ângulos seriam 27,6°, 20,1° e 35,4°.
 
 O fator K (Figura 22) cai de 1 para cerca de 0,32 em ventos altos. É o que separa a NBR 5422 do cálculo "estático" antigo, que daria ângulos muito maiores.
 
 ### 6.4 Dimensões da janela (9.6.2, 9.6.3)
 
-Afastamento horizontal do ponto de suspensão até a face do montante: e = d + folga de ferragens (0,15 m) + Li·sen βmáx.
+Afastamento horizontal do ponto de suspensão até a face do tronco: e = d + folga de ferragens (0,15 m) + Li·sen βmáx.
 
 | Critério | e requerido (m) |
 |---|---|
-| Frequência fundamental, βmáx (T = 10 anos) | 1,97 |
-| **Frente lenta, βmáx (T = 2 anos)** | **2,81** (governa) |
+| Frequência fundamental, βmáx (T = 10 anos) | 2,17 |
+| **Frente lenta, βmáx (T = 2 anos)** | **2,94** (governa) |
 | Frente rápida, sem vento | 2,29 |
 
-Adotado **e = 2,90 m**. Com montante de 0,80 m, o espaçamento entre fases fica **S = 2e + 0,80 = 6,60 m**.
+Adotado **e = 3,00 m**. Com tronco de 1,60 m na cabeça, cada fase fica a **b = 0,80 + 3,00 = 3,80 m** do eixo.
+
+**Distância vertical entre os braços de A e C** (mesmo lado do tronco): o condutor de A, sem vento, deve afastar-se do braço de C de d_v = max(d_ff, d_fl, d_fr) = 2,14 m mais 0,15 m de ferragens. Com braço de 1,00 m de altura: Δz = Li + 1,00 + 2,14 + 0,15 = 6,23 m → **6,30 m**. B fica a Δz/2 acima de C, no outro lado.
 
 **Verificações entre fases:**
-- Na torre (9.6.3), uma cadeia em βmáx e a vizinha em βmín: 5,9 m ≥ 1,98 m.
-- No meio do vão (9.6.4), com flecha final de 18,41 m a 21 °C: 3,57 m ≥ 0,71 m (freq. fundamental) e 3,69 m ≥ 1,98 m (frente lenta).
-- Complemento sugerido pela NOTA de 9.6.4, CIGRE TB 348 [12] e EN 50341-1 5.4.3 [13]: D = 0,65·√(f + Li) + 0,75·d_pp = 3,53 m ≤ 6,60 m.
+- Na torre (9.6.3), uma cadeia em βmáx e a vizinha em βmín, todos os pares: 5,80 m ≥ 0,71 m (freq. fundamental) e 5,87 m ≥ 1,98 m (frente lenta).
+- No meio do vão (9.6.4), com flecha final de 18,41 m a 21 °C: 4,92 m ≥ 0,71 m (freq. fundamental) e 5,06 m ≥ 1,98 m (frente lenta).
+- Complemento sugerido pela NOTA de 9.6.4, CIGRE TB 348 [12] e EN 50341-1 5.4.3 [13]: D = 0,65·√(f + Li) + 0,75·d_pp = 3,53 m ≤ 6,30 m (menor distância entre braços).
 
 **Sensibilidade.** Com estudo de manobra (ATP/EMTP) e mitigação (resistor de pré-inserção ou para-raios de linha), Fsfl cairia de 3,0 para cerca de 2,5. Então d_fl,pg passa de 1,65 para 1,32 m e Pe (kg = 1,18) de 2,08 para 1,64 m. A janela encolhe cerca de 0,3 m e a torre fica cerca de 0,45 m mais baixa. Os Procedimentos de Rede exigem esses estudos de qualquer forma. O valor da Tabela 14 vale apenas "na ausência de estudo específico".
 
 ### 6.5 Croqui da torre S (fora de escala)
 
 ```
-        OPGW o                      o EHS 3/8"        z = 36,0 m   (x = ±4,2 m)
-               \                  /
-   ─────────────┼───────┬────────┼─────────────       mísula z = 30,5 m
-   │            │   ┃   │   ┃    │            │
-   ┆ cadeia I   │   ┃ ┆ │   ┃    │   ┆ cadeia I         Li = 2,94 m
-   o fase A     │   ┃ o fase B   │   o fase C           cabo z = 27,56 m
-  x = −6,60     │   ┃ x=0   ┃    │  x = +6,60
-                │<->┃ e = 2,90 m (até a face do montante)
-                    tronco treliçado autoportante
+                     o OPGW                      z = 41,8 m  (x = 0, mastro)
+                    / \
+                   /   \
+                  /     \
+   ───────────────┤      │                         braço A   z = 36,8 m
+   ┆ cadeia I     │      │                         cabo A    z = 33,86 m
+   o fase A       │      ├───────────────          braço B   z = 33,65 m
+                  │      │              ┆          
+   ───────────────┤      │              o fase B   cabo B    z = 30,71 m
+   ┆              │      │                         braço C   z = 30,5 m
+   o fase C       │      │                         cabo C    z = 27,56 m
+  x = −3,80       │<1,60>│            x = +3,80
+       e = 3,00 m (até a face do tronco)
+                 tronco treliçado autoportante
 ```
 
-Ângulo de blindagem resultante: cerca de 14° (§11).
+Ângulos de blindagem com alturas médias no vão: 22,5° na fase A e 17,2° na B (25,6° e 19° na torre) (§11). Figuras em escala: `artigos/guiaAplicacao5422/scripts/variantes_torre.py` (guia).
 
 ---
 
@@ -260,7 +269,7 @@ Critério: flecha final a 21 °C ≤ 90 % da flecha do condutor (16,57 m contra 
 | OPGW 14 mm | 8,58 | 10,7 | 37,5 | 11,0 |
 | Aço EHS 3/8" | 6,24 | 9,1 | 30,8 | 9,3 |
 
-**Decisão: um OPGW e um aço EHS.** O OPGW atende à telecomunicação e à teleproteção exigidas pelo ONS. O segundo cabo completa a blindagem de uma estrutura de fases horizontais. O cabo de aço é mais barato que um segundo OPGW. A desvantagem é corrosão e perdas por correntes induzidas; a alternativa é CAA de bitola pequena (Dotterel, por exemplo).
+**Decisão (Ck, 2026-12-19): um só para-raios, o OPGW, num mastro sobre o eixo.** O OPGW atende à telecomunicação e à teleproteção exigidas pelo ONS. O preço é a blindagem: as fases A e B ficam expostas (§11) e o aterramento fica mais exigente. A linha do aço EHS fica na tabela só como referência da alternativa com dois cabos.
 
 ---
 
@@ -323,17 +332,17 @@ DH = PbH + Pe,típ.,n, com Kg = 1,28 (Tabela 7), vento de T = 50 anos (30 s) e c
 ## 9. Faixa de passagem e uso do solo (Seções 17, 18, 19 e 20)
 
 Pela 17.2.2.5.1, para fases simétricas, L = 2(b + d + D):
-- b = 6,60 m (fase externa)
-- d = (f + Li)·sen βmáx = (18,93 + 2,94)·sen 35,4° = 12,67 m, com flecha final a 34 °C e vento de T = 50 anos (17.2.2.2)
+- b = 3,80 m (fases externas, os dois lados à mesma distância do eixo)
+- d = (f + Li)·sen βmáx = (18,93 + 2,94)·sen 44,6° = 15,35 m, com flecha final a 34 °C e vento de T = 50 anos com Kalt na altura média de fixação, 30,71 m (17.2.2.2)
 - D = DH para edificações = 5,86 m
 
-L = 50,3 m, e **adota-se 52 m**. Os critérios de campos, RI e RA (17.2.3, 17.2.4) foram verificados na §10 e não ampliam a faixa.
+L = 50,0 m, e **adota-se 52 m**. Sem Kalt seriam 44,7 m (46 m adotados): a Emenda 1 anula o ganho de largura do delta sobre o circuito horizontal. Os critérios de campos, RI e RA (17.2.3, 17.2.4) foram verificados na §10 e não ampliam a faixa.
 
 **Zoneamento** (18.1):
 - **Zona A**: em volta de cada torre, até o limite da superfície de arrancamento das fundações.
-- **Zona B**: entre as projeções das fases externas em repouso, ±6,6 m.
+- **Zona B**: entre as projeções das fases externas em repouso, ±3,8 m.
 - **Zona C**: o restante, até ±26 m.
-- **Zona C′**: dentro da zona C, a projeção dos cabos em balanço máximo, ±19,3 m. Fica excluída do compartilhamento com vias.
+- **Zona C′**: dentro da zona C, a projeção dos cabos em balanço máximo, ±19,2 m. Fica excluída do compartilhamento com vias.
 
 Restrições de uso (18.3, 18.4): sem edificações; culturas permanentes só respeitando 5,48 m acima da copa; cercas seccionadas e aterradas (18.5). Manejo de vegetação conforme 19.2, e acessos permanentes avaliados conforme 19.2.6.
 
@@ -341,20 +350,20 @@ Restrições de uso (18.3, 18.4): sem edificações; culturas permanentes só re
 
 ## 10. Campos, corona, RI e RA (Seção 10)
 
-Cálculo 2D: carga equivalente por coeficientes de potencial de Maxwell com imagens e para-raios aterrados; campo magnético por Biot-Savart. Umax = 242 kV, Isob = 1 000 A. Pior altura: meio do vão na condição limite em sobrecorrente, cabo a 6,76 m. Ponto de cálculo a 1,5 m do solo (10.1.4.1).
+Cálculo 2D: carga equivalente por coeficientes de potencial de Maxwell com imagens e para-raios aterrados; campo magnético por Biot-Savart. Umax = 242 kV, Isob = 1 000 A. Pior altura: meio do vão na condição limite em sobrecorrente, fase C a 6,76 m (A e B 6,3 m e 3,15 m acima). Na borda, vale a pior das duas. Ponto de cálculo a 1,5 m do solo (10.1.4.1).
 
 | Grandeza | Máximo na faixa | Na borda (±26 m) | Limite, ocupacional / público (REN 915/2021 [16]) |
 |---|---|---|---|
-| Campo elétrico | 4,99 kV/m | 0,39 kV/m | 8,33 / 4,17 kV/m ✔ |
-| Campo magnético | 39,7 µT | 3,5 µT | 1 000 / 200 µT ✔ |
+| Campo elétrico | 4,38 kV/m | 0,33 kV/m | 8,33 / 4,17 kV/m ✔ |
+| Campo magnético | 26,6 µT | 2,7 µT | 1 000 / 200 µT ✔ |
 
-O máximo dentro da faixa (4,99 kV/m) passa do limite para o público, mas cumpre o ocupacional, que é o exigido no interior da faixa (10.2). **Nas travessias de vias e áreas de circulação vale o limite para o público.** Ali o cabo está a 14,7 m ou mais (§8.3), e o campo cai bem abaixo de 4,17 kV/m. Isso precisa ser verificado caso a caso no perfil.
+O máximo dentro da faixa (4,38 kV/m, sob o lado de A e C) passa do limite para o público, mas cumpre o ocupacional, que é o exigido no interior da faixa (10.2). **Nas travessias de vias e áreas de circulação vale o limite para o público.** Ali o cabo está a 14,7 m ou mais (§8.3), e o campo cai bem abaixo de 4,17 kV/m. Isso precisa ser verificado caso a caso no perfil.
 
-**Corona.** Gradiente superficial na altura média: 13,9, 14,9 e 13,9 kV/cm eficaz. O gradiente de início de corona visual de Peek, com m = 0,82 e δ = 0,923, é Ev = 20,0 kV/cm. A razão de 0,74 está bem abaixo de 1, sem corona visível em tempo bom (10.5) ✔. Este resultado também confirma que um condutor simples basta em 230 kV: o feixe seria exigido pelo gradiente só a partir de cerca de 345 kV.
+**Corona.** Gradiente superficial na altura média: 14,4, 14,0 e 14,5 kV/cm eficaz (A, B, C). O gradiente de início de corona visual de Peek, com m = 0,82 e δ = 0,923, é Ev = 20,0 kV/cm. A razão de 0,73 está bem abaixo de 1, sem corona visível em tempo bom (10.5) ✔. Este resultado também confirma que um condutor simples basta em 230 kV: o feixe seria exigido pelo gradiente só a partir de cerca de 345 kV.
 
-**RI** (fórmula CIGRE [20], 0,5 MHz, tempo bom): 36,5 dBµV/m na borda. Com sinal mínimo de 66 dBµV/m (premissa), SNR = 29,5 dB ≥ 24 dB ✔. O limite legal é o da ANATEL [21].
+**RI** (fórmula CIGRE [20], 0,5 MHz, tempo bom): 34,2 dBµV/m na borda. Com sinal mínimo de 66 dBµV/m (premissa), SNR = 31,8 dB ≥ 24 dB ✔. O limite legal é o da ANATEL [21].
 
-**RA** (fórmula BPA [21], chuva, L50): 39,1 dB(A) na borda, abaixo do alvo de 58 dB(A) ✔. A referência legal é a Resolução CONAMA 01/1990 e a ABNT NBR 10151 [22].
+**RA** (fórmula BPA [21], chuva, L50): 38,6 dB(A) na borda, abaixo do alvo de 58 dB(A) ✔. A referência legal é a Resolução CONAMA 01/1990 e a ABNT NBR 10151 [22].
 
 **Interferências complementares:** a RIV das cadeias e ferragens é verificada pela ABNT NBR 15121 (10.9). Paralelismo com dutos deve ser avaliado pela série ABNT NBR 16563 (10.10), se houver gasoduto no traçado.
 
@@ -364,16 +373,16 @@ O máximo dentro da faixa (4,99 kV/m) passa do limite para o público, mas cumpr
 
 Densidade de descargas: Ng = 6 /km²/ano, ordem de grandeza para MG, a confirmar no mapa da ABNT NBR 5419-2 ou nos dados do ELAT/INPE. Distribuição de correntes de Anderson–Eriksson, P(I > i) = 1/[1 + (i/31)^2,6] [22]. Em MG a mediana medida é maior, cerca de 45 kA no Morro do Cachimbo [25]. Isso deixa os resultados abaixo do lado conservador.
 
-**Blindagem** (modelo eletrogeométrico, IEEE 1243 [22]): U50 = 1 113 kV, Zc ≈ 408 Ω, corrente crítica Ic = 2U50/Zc = 5,5 kA. Com o ângulo de blindagem de 14°, a fase externa só fica exposta a correntes abaixo de Ic, ou seja, **blindagem efetiva**: SFFOR ≈ 0.
+**Blindagem** (modelo eletrogeométrico 2D, IEEE 1243 [22], com as três fases e o para-raios; cada fase recebe só as descargas cujo ponto de orientação está mais perto dela): U50 = 1 113 kV, Zc ≈ 427 Ω, corrente crítica Ic = 2U50/Zc = 5,2 kA. Com um para-raios sobre o eixo, A (ângulo 22,5°) fica exposta até 13,0 kA e B (17,2°) até 8,6 kA; C é blindada por A. **SFFOR = 0,12/100 km/ano** (A 0,10; B 0,02). Deslocar o mastro 1,5 m para o lado de A daria A 0,02 e B 0,08 (total 0,09). Com dois cabos a ±2,6 m (versão anterior), SFFOR ≈ 0,003.
 
-**Backflashover** (método simplificado CIGRE/Hileman [23]): Zg = 325 Ω, fator de acoplamento C = 0,226, onda de vão de 1,67 µs, ionização do solo com E0 = 400 kV/m, ρ = 1 000 Ω·m. Descargas na linha: NL = 149/100 km/ano (Eriksson).
+**Backflashover** (método simplificado CIGRE/Hileman [23]): Zg = 545 Ω (um cabo), fator de acoplamento na fase de menor acoplamento, a mais baixa (C), C = 0,117 (A 0,183, B 0,148), onda de vão de 1,67 µs, ionização do solo com E0 = 400 kV/m, ρ = 1 000 Ω·m. Descargas na linha: NL = 158/100 km/ano (Eriksson).
 
 | R0 (Ω) | 8 | 10 | 12 | 15 | 20 | 30 |
 |---|---|---|---|---|---|---|
-| Ic (kA) | 182 | 152 | 132 | 112 | 93 | 75 |
-| Desligamentos/100 km/ano | 0,89 | 1,41 | 2,02 | 3,04 | 4,87 | 8,27 |
+| Ic (kA) | 152 | 126 | 108 | 90 | 73 | 56 |
+| Desligamentos/100 km/ano | 1,48 | 2,42 | 3,55 | 5,51 | 9,20 | 16,6 |
 
-**Decisão: resistência de aterramento máxima de 12 Ω por torre** para atender ao alvo de 2 desligamentos/100 km/ano. Contrapeso de 4 ramais de fio de aço revestido (ABNT NBR 16254): em ρ = 1 000 Ω·m são cerca de 77 m por ramal para 10 Ω, ou cerca de 62 m para 12 Ω (fórmula de Sunde [24]). A NOTA de 15.5 que admite cordoalha de 38 mm² vale só abaixo de 230 kV; em 230 kV usa-se o material da NBR 16254.
+**Decisão: resistência de aterramento máxima de 8 Ω por torre** (R0 máx. calculado 8,8 Ω, somando a falha de blindagem) para atender ao alvo de 2 desligamentos/100 km/ano. Histórico: circuito horizontal com 2 cabos, 12 Ω; delta com 2 cabos, 10 Ω. Contrapeso de 4 ramais de fio de aço revestido (ABNT NBR 16254): em ρ = 1 000 Ω·m são cerca de 99 m por ramal para 8 Ω, 77 m para 10 Ω (fórmula de Sunde [24]). **Os 99 m passam do comprimento efetivo em impulso (~80 m)**: em solo de 1 000 Ω·m a solução real é uma das alternativas abaixo. A NOTA de 15.5 que admite cordoalha de 38 mm² vale só abaixo de 230 kV; em 230 kV usa-se o material da NBR 16254.
 
 Nas torres em solo de alta resistividade, onde os ramais passariam de cerca de 80 m, que é o comprimento efetivo em impulso, ou sairiam da faixa (15.2):
 1. contrapeso contínuo entre torres; ou
@@ -465,13 +474,13 @@ Na janela, e = 2,90 m deixa 0,89 m além da distância mínima de aproximação,
 | D3 | Condutor CAA 1113 Bluejay simples | Drake, Rail; condutor termorresistente; feixe 2 × 636 | t lim.,s ≤ 90 °C sem estudo especial; perdas; corona folgada | 11.2.8; Seções 5, 6 |
 | D4 | 16 discos U120B, classe c | 15 discos (classe b); polimérico | Escoamento IEC TS 60815; padronização | 9.3.1; [6] |
 | D5 | Fsfl = 3,0 (Tabela 14) no básico | 2,5 a 2,2 com estudo ATP | Sem estudo de manobra disponível; refinar no executivo | 9.4.3; Tab. 14 |
-| D6 | Janela e = 2,90 m, S = 6,60 m | – | Frente lenta com βmáx de T = 2 anos governa | 8.9; 9.6.2 |
+| D6 | Delta, e = 3,00 m, fases a ±3,80 m, Δz = 6,30 m | horizontal, S = 6,60 m, topo 36,0 m (versão anterior) | Frente lenta com βmáx de T = 2 anos governa | 8.9; 9.6.2 |
 | D7 | H/p = 1 500 m com amortecedores | 1 100 m sem proteção (torre +5,5 m); 1 700 m | Custo da torre × risco de fadiga × % carga de ruptura | 11.3; TB 273 |
 | D8 | Vão regulador de 450 m, mísula de 30,5 m | 400 m / 26,8 m; 500 m / 34,5 m | Número de torres × altura (otimização de plotação) | 6.3.5; Seção 7 |
 | D9 | Rural tratado como "máquinas agrícolas" | "pedestres" | Agricultura mecanizada no traçado | Tabela 5; 7.2.4.3 |
-| D10 | Faixa de 52 m | 50 m (calculado 50,3) | Arredondamento a favor da segurança | 17.2.2.5.1 |
-| D11 | R0 ≤ 12 Ω e contrapeso de 4 ramais | R0 de 20 Ω mais para-raios de linha | Alvo de 2 desligamentos/100 km/ano | Seção 15; edital |
-| D12 | OPGW + EHS 3/8", flecha ≤ 90 % | 2 OPGW; 2 EHS; CAA | Telecomunicação do ONS mais custo | 11.1.2 |
+| D10 | Faixa de 52 m | 50 m (calculado 50,0) | Arredondamento a favor da segurança | 17.2.2.5.1 |
+| D11 | R0 ≤ 8 Ω e contrapeso de 4 ramais (~99 m; ver §11) | R0 de 20 Ω mais para-raios de linha | Alvo de 2 desligamentos/100 km/ano | Seção 15; edital |
+| D12 | Um OPGW sobre o eixo, flecha ≤ 90 % | OPGW + EHS a ±2,6 m (R0 ≤ 10 Ω, SFFOR ≈ 0) | Decisão do autor (Ck); telecomunicação do ONS | 11.1.2 |
 
 ### 15.3 Onde a NBR 5422:2024 pesou no resultado
 

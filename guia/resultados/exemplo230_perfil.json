@@ -91,19 +91,21 @@
   "reserva": 1.015,
   "condutor_km": 367.1001288403656,
   "condutor_t": 685.743040673803,
+  "n_para_raios": 1,
   "opgw_km": 122.36670961345519,
-  "ehs_km": 122.36670961345519,
-  "ehs_t": 49.68088410306281,
+  "ehs_km": 0.0,
+  "ehs_t": 0.0,
   "opgw_t": 67.30169028740036,
   "discos": 18348,
   "discos_ancoragem": 17,
   "cadeias_suspensao": 828,
   "cadeias_ancoragem": 150,
-  "contrapeso_ramal_m": 61.74892192009868,
-  "contrapeso_km": 74.3457019917988,
+  "R0_adot": 8,
+  "contrapeso_ramal_m": 99.38663082507128,
+  "contrapeso_km": 119.66150351338582,
   "faixa_ha": 624.0,
   "perdas_MW": 13.568337537388551,
-  "amortecedores": 3010
+  "amortecedores": 2408
  },
  "travessias": {
   "Córrego": {
