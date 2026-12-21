@@ -44,7 +44,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lt230 as lt                                     # noqa: E402
-from premissas import CONDUTOR, OPGW, EHS, CLIMA, VAO, TORRE, ISOLADOR, SISTEMA  # noqa: E402
+from premissas import CONDUTOR, OPGW, EHS, PARA_RAIOS, CLIMA, VAO, TORRE, ISOLADOR, SISTEMA  # noqa: E402
 
 OUT = os.path.join(HERE, "..", "resultados")
 R = json.load(open(os.path.join(HERE, "resultados.json"), encoding="utf-8"))
@@ -316,21 +316,25 @@ def quantitativos(torres, vaos, Lr, H):
     disco_anc = 17                                     # premissa: +1 disco na ancoragem
     discos = n_sus * 3 * 16 + n_anc * 3 * 2 * 2 * disco_anc   # ancoragem: 2 lados x cadeia dupla
     from lt230 import contrapeso
-    Lcp12 = contrapeso(12.0)
+    R0_adot = math.floor(R["descargas_extra"]["R0max"])  # R0 que atende 2 desl./100 km/ano
+    Lcp12 = contrapeso(float(R0_adot))
     perdas_kW_km = [c for c in R["selecao_condutor"] if c["nome"] == CONDUTOR["nome"]][0]["perdas_kW_km"]
     return dict(
         L_km=Lkm, vao_medio=Lmed, Lr=Lr, n_torres=n_torres, n_ancoragem=n_anc,
         n_suspensao=n_sus, torres_km=n_torres / Lkm, ancoragem_a_cada_km=ancor_km,
         fator_arco=fator_arco, reserva=reserva,
         condutor_km=L_cond_km, condutor_t=L_cond_km * 1e3 * CONDUTOR["m"] / 1e3,
-        opgw_km=L_pr_km, ehs_km=L_pr_km,
-        ehs_t=L_pr_km * EHS["m"], opgw_t=L_pr_km * OPGW["m"],
+        n_para_raios=len(PARA_RAIOS),
+        opgw_km=L_pr_km if OPGW in PARA_RAIOS else 0.0,
+        ehs_km=L_pr_km if EHS in PARA_RAIOS else 0.0,
+        ehs_t=L_pr_km * EHS["m"] if EHS in PARA_RAIOS else 0.0,
+        opgw_t=L_pr_km * OPGW["m"] if OPGW in PARA_RAIOS else 0.0,
         discos=discos, discos_ancoragem=disco_anc,
         cadeias_suspensao=3 * n_sus, cadeias_ancoragem=n_anc * 3 * 2,
-        contrapeso_ramal_m=Lcp12, contrapeso_km=n_torres * 4 * Lcp12 / 1e3,
+        R0_adot=R0_adot, contrapeso_ramal_m=Lcp12, contrapeso_km=n_torres * 4 * Lcp12 / 1e3,
         faixa_ha=Lkm * 1e3 * R["faixa"]["L_adot"] / 1e4,
         perdas_MW=perdas_kW_km * Lkm / 1e3,
-        amortecedores=n_torres * 2 * 5,               # ordem de grandeza: 1 por cabo em cada lado da torre (5 cabos)
+        amortecedores=n_torres * 2 * (3 + len(PARA_RAIOS)),   # ordem de grandeza: 1 por cabo em cada lado da torre
     )
 
 
